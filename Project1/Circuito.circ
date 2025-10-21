@@ -59,292 +59,162 @@
     <a name="clabel" val="Bloco"/>
     <a name="clabelfont" val="SansSerif plain 12"/>
     <a name="simulationFrequency" val="1.0"/>
-    <comp lib="0" loc="(120,720)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="label" val="B0"/>
-    </comp>
-    <comp lib="0" loc="(120,750)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="label" val="B1"/>
-    </comp>
-    <comp lib="0" loc="(120,780)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="label" val="L0"/>
-    </comp>
-    <comp lib="0" loc="(120,810)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="label" val="L1"/>
-    </comp>
-    <comp lib="0" loc="(1210,780)" name="Pin">
+    <comp lib="0" loc="(1220,320)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="south"/>
       <a name="label" val="S3"/>
       <a name="output" val="true"/>
     </comp>
-    <comp lib="0" loc="(1240,780)" name="Pin">
+    <comp lib="0" loc="(1250,320)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="south"/>
       <a name="label" val="S2"/>
       <a name="output" val="true"/>
     </comp>
-    <comp lib="0" loc="(1270,780)" name="Pin">
+    <comp lib="0" loc="(1280,320)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="south"/>
       <a name="label" val="S1"/>
       <a name="output" val="true"/>
     </comp>
-    <comp lib="0" loc="(1300,780)" name="Pin">
+    <comp lib="0" loc="(130,260)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="B0"/>
+    </comp>
+    <comp lib="0" loc="(130,290)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="B1"/>
+    </comp>
+    <comp lib="0" loc="(130,320)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="L0"/>
+    </comp>
+    <comp lib="0" loc="(130,350)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="L1"/>
+    </comp>
+    <comp lib="0" loc="(1310,320)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="south"/>
       <a name="label" val="S0"/>
       <a name="output" val="true"/>
     </comp>
-    <comp loc="(1050,1020)" name="ROM3"/>
-    <comp loc="(1050,540)" name="ROM0"/>
-    <comp loc="(1050,710)" name="ROM1"/>
-    <comp loc="(1050,880)" name="ROM2"/>
-    <comp loc="(370,1040)" name="DedicatedDecoder">
+    <comp loc="(1060,250)" name="ROM1"/>
+    <comp loc="(1060,410)" name="ROM2"/>
+    <comp loc="(1060,560)" name="ROM3"/>
+    <comp loc="(1060,80)" name="ROM0"/>
+    <comp loc="(380,580)" name="DedicatedDecoder">
       <a name="label" val="LinesChoose"/>
     </comp>
-    <comp loc="(370,540)" name="DedicatedDecoder">
+    <comp loc="(380,80)" name="DedicatedDecoder">
       <a name="label" val="BlocksDecoder"/>
     </comp>
-    <comp loc="(830,1020)" name="LineDecoder">
-      <a name="label" val="Block4"/>
-    </comp>
-    <comp loc="(830,540)" name="LineDecoder">
+    <comp loc="(840,250)" name="OutputEnable">
       <a name="label" val="Block1"/>
     </comp>
-    <comp loc="(830,710)" name="LineDecoder">
+    <comp loc="(840,410)" name="OutputEnable">
       <a name="label" val="Block2"/>
     </comp>
-    <comp loc="(830,880)" name="LineDecoder">
+    <comp loc="(840,560)" name="OutputEnable">
       <a name="label" val="Block3"/>
     </comp>
-    <wire from="(1050,1020)" to="(1080,1020)"/>
-    <wire from="(1050,1040)" to="(1110,1040)"/>
-    <wire from="(1050,1060)" to="(1140,1060)"/>
-    <wire from="(1050,1080)" to="(1170,1080)"/>
-    <wire from="(1050,540)" to="(1080,540)"/>
-    <wire from="(1050,560)" to="(1110,560)"/>
-    <wire from="(1050,580)" to="(1140,580)"/>
-    <wire from="(1050,600)" to="(1170,600)"/>
-    <wire from="(1050,710)" to="(1080,710)"/>
-    <wire from="(1050,730)" to="(1110,730)"/>
-    <wire from="(1050,750)" to="(1140,750)"/>
-    <wire from="(1050,770)" to="(1170,770)"/>
-    <wire from="(1050,880)" to="(1080,880)"/>
-    <wire from="(1050,900)" to="(1110,900)"/>
-    <wire from="(1050,920)" to="(1140,920)"/>
-    <wire from="(1050,940)" to="(1170,940)"/>
-    <wire from="(1080,540)" to="(1080,710)"/>
-    <wire from="(1080,710)" to="(1080,780)"/>
-    <wire from="(1080,780)" to="(1080,880)"/>
-    <wire from="(1080,780)" to="(1210,780)"/>
-    <wire from="(1080,880)" to="(1080,1020)"/>
-    <wire from="(1110,560)" to="(1110,730)"/>
-    <wire from="(1110,730)" to="(1110,820)"/>
-    <wire from="(1110,820)" to="(1110,900)"/>
-    <wire from="(1110,820)" to="(1240,820)"/>
-    <wire from="(1110,900)" to="(1110,1040)"/>
-    <wire from="(1140,580)" to="(1140,750)"/>
-    <wire from="(1140,750)" to="(1140,860)"/>
-    <wire from="(1140,860)" to="(1140,920)"/>
-    <wire from="(1140,860)" to="(1270,860)"/>
-    <wire from="(1140,920)" to="(1140,1060)"/>
-    <wire from="(1170,600)" to="(1170,770)"/>
-    <wire from="(1170,770)" to="(1170,900)"/>
-    <wire from="(1170,900)" to="(1170,940)"/>
-    <wire from="(1170,900)" to="(1300,900)"/>
-    <wire from="(1170,940)" to="(1170,1080)"/>
-    <wire from="(120,720)" to="(130,720)"/>
-    <wire from="(120,750)" to="(140,750)"/>
-    <wire from="(120,780)" to="(140,780)"/>
-    <wire from="(120,810)" to="(130,810)"/>
-    <wire from="(1240,780)" to="(1240,820)"/>
-    <wire from="(1270,780)" to="(1270,860)"/>
-    <wire from="(130,1060)" to="(150,1060)"/>
-    <wire from="(130,540)" to="(130,720)"/>
-    <wire from="(130,540)" to="(150,540)"/>
-    <wire from="(130,810)" to="(130,1060)"/>
-    <wire from="(1300,780)" to="(1300,900)"/>
-    <wire from="(140,1040)" to="(150,1040)"/>
-    <wire from="(140,560)" to="(140,750)"/>
-    <wire from="(140,560)" to="(150,560)"/>
-    <wire from="(140,780)" to="(140,1040)"/>
-    <wire from="(360,1100)" to="(370,1100)"/>
-    <wire from="(370,1040)" to="(460,1040)"/>
-    <wire from="(370,1060)" to="(500,1060)"/>
-    <wire from="(370,1080)" to="(540,1080)"/>
-    <wire from="(370,1100)" to="(580,1100)"/>
-    <wire from="(370,540)" to="(610,540)"/>
-    <wire from="(370,560)" to="(420,560)"/>
-    <wire from="(370,580)" to="(400,580)"/>
-    <wire from="(370,600)" to="(380,600)"/>
-    <wire from="(380,1020)" to="(610,1020)"/>
-    <wire from="(380,600)" to="(380,1020)"/>
-    <wire from="(400,580)" to="(400,880)"/>
-    <wire from="(400,880)" to="(610,880)"/>
-    <wire from="(420,560)" to="(420,710)"/>
-    <wire from="(420,710)" to="(610,710)"/>
-    <wire from="(460,1040)" to="(610,1040)"/>
-    <wire from="(460,560)" to="(460,730)"/>
-    <wire from="(460,560)" to="(610,560)"/>
-    <wire from="(460,730)" to="(460,900)"/>
-    <wire from="(460,730)" to="(610,730)"/>
-    <wire from="(460,900)" to="(460,1040)"/>
-    <wire from="(460,900)" to="(610,900)"/>
-    <wire from="(500,1060)" to="(610,1060)"/>
-    <wire from="(500,580)" to="(500,750)"/>
-    <wire from="(500,580)" to="(610,580)"/>
-    <wire from="(500,750)" to="(500,920)"/>
-    <wire from="(500,750)" to="(610,750)"/>
-    <wire from="(500,920)" to="(500,1060)"/>
-    <wire from="(500,920)" to="(610,920)"/>
-    <wire from="(540,1080)" to="(610,1080)"/>
-    <wire from="(540,600)" to="(540,770)"/>
-    <wire from="(540,600)" to="(610,600)"/>
-    <wire from="(540,770)" to="(540,940)"/>
-    <wire from="(540,770)" to="(610,770)"/>
-    <wire from="(540,940)" to="(540,1080)"/>
-    <wire from="(540,940)" to="(610,940)"/>
-    <wire from="(580,1100)" to="(610,1100)"/>
-    <wire from="(580,620)" to="(580,790)"/>
-    <wire from="(580,620)" to="(610,620)"/>
-    <wire from="(580,790)" to="(580,960)"/>
-    <wire from="(580,790)" to="(610,790)"/>
-    <wire from="(580,960)" to="(580,1100)"/>
-    <wire from="(580,960)" to="(610,960)"/>
-  </circuit>
-  <circuit name="LineDecoder">
-    <a name="appearance" val="logisim_evolution"/>
-    <a name="circuit" val="LineDecoder"/>
-    <a name="circuitnamedboxfixedsize" val="true"/>
-    <a name="clabelup" val="south"/>
-    <a name="simulationFrequency" val="1.0"/>
-    <appear>
-      <rect height="3" stroke="none" width="10" x="50" y="59"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="64">B</text>
-      <rect height="3" stroke="none" width="10" x="50" y="79"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="84">L0</text>
-      <rect height="3" stroke="none" width="10" x="50" y="99"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="104">L1</text>
-      <rect height="3" stroke="none" width="10" x="50" y="119"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="124">L2</text>
-      <rect height="3" stroke="none" width="10" x="50" y="139"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="144">L3</text>
-      <rect height="3" stroke="none" width="10" x="260" y="59"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="64">L00</text>
-      <rect height="3" stroke="none" width="10" x="260" y="79"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="84">L01</text>
-      <rect height="3" stroke="none" width="10" x="260" y="99"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="104">L02</text>
-      <rect height="3" stroke="none" width="10" x="260" y="119"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="124">L03</text>
-      <rect height="20" stroke="none" width="200" x="60" y="150"/>
-      <rect fill="none" height="120" stroke="#000000" stroke-width="2" width="200" x="60" y="50"/>
-      <text dominant-baseline="alphabetic" fill="#ffffff" font-family="Dialog" font-size="14" font-weight="bold" text-anchor="middle" x="160" y="164">LineDecoder</text>
-      <circ-anchor facing="east" x="270" y="60"/>
-      <circ-port dir="in" pin="140,90" x="50" y="60"/>
-      <circ-port dir="in" pin="210,90" x="50" y="80"/>
-      <circ-port dir="in" pin="260,100" x="50" y="100"/>
-      <circ-port dir="in" pin="310,110" x="50" y="120"/>
-      <circ-port dir="in" pin="360,120" x="50" y="140"/>
-      <circ-port dir="out" pin="200,290" x="270" y="60"/>
-      <circ-port dir="out" pin="250,290" x="270" y="80"/>
-      <circ-port dir="out" pin="300,290" x="270" y="100"/>
-      <circ-port dir="out" pin="350,290" x="270" y="120"/>
-    </appear>
-    <comp lib="0" loc="(140,90)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="facing" val="south"/>
-      <a name="label" val="B"/>
+    <comp loc="(840,80)" name="OutputEnable">
+      <a name="label" val="Block0"/>
     </comp>
-    <comp lib="0" loc="(200,290)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="facing" val="north"/>
-      <a name="label" val="L00"/>
-      <a name="output" val="true"/>
-    </comp>
-    <comp lib="0" loc="(210,90)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="facing" val="south"/>
-      <a name="label" val="L0"/>
-    </comp>
-    <comp lib="0" loc="(250,290)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="facing" val="north"/>
-      <a name="label" val="L01"/>
-      <a name="output" val="true"/>
-    </comp>
-    <comp lib="0" loc="(260,100)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="facing" val="south"/>
-      <a name="label" val="L1"/>
-    </comp>
-    <comp lib="0" loc="(300,290)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="facing" val="north"/>
-      <a name="label" val="L02"/>
-      <a name="output" val="true"/>
-    </comp>
-    <comp lib="0" loc="(310,110)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="facing" val="south"/>
-      <a name="label" val="L2"/>
-    </comp>
-    <comp lib="0" loc="(350,290)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="facing" val="north"/>
-      <a name="label" val="L03"/>
-      <a name="output" val="true"/>
-    </comp>
-    <comp lib="0" loc="(360,120)" name="Pin">
-      <a name="appearance" val="classic"/>
-      <a name="facing" val="south"/>
-      <a name="label" val="L3"/>
-    </comp>
-    <comp lib="1" loc="(200,270)" name="AND Gate">
-      <a name="facing" val="south"/>
-      <a name="label" val="Li0"/>
-      <a name="labelfont" val="SansSerif plain 7"/>
-      <a name="size" val="30"/>
-    </comp>
-    <comp lib="1" loc="(250,270)" name="AND Gate">
-      <a name="facing" val="south"/>
-      <a name="label" val="Li1"/>
-      <a name="labelfont" val="SansSerif plain 7"/>
-      <a name="size" val="30"/>
-    </comp>
-    <comp lib="1" loc="(300,270)" name="AND Gate">
-      <a name="facing" val="south"/>
-      <a name="label" val="Li2"/>
-      <a name="labelfont" val="SansSerif plain 7"/>
-      <a name="size" val="30"/>
-    </comp>
-    <comp lib="1" loc="(350,270)" name="AND Gate">
-      <a name="facing" val="south"/>
-      <a name="label" val="Li3"/>
-      <a name="labelfont" val="SansSerif plain 7"/>
-      <a name="size" val="30"/>
-    </comp>
-    <wire from="(140,170)" to="(190,170)"/>
-    <wire from="(140,90)" to="(140,170)"/>
-    <wire from="(190,170)" to="(190,240)"/>
-    <wire from="(190,170)" to="(240,170)"/>
-    <wire from="(200,270)" to="(200,290)"/>
-    <wire from="(210,90)" to="(210,240)"/>
-    <wire from="(240,170)" to="(240,240)"/>
-    <wire from="(240,170)" to="(290,170)"/>
-    <wire from="(250,270)" to="(250,290)"/>
-    <wire from="(260,100)" to="(260,240)"/>
-    <wire from="(290,170)" to="(290,240)"/>
-    <wire from="(290,170)" to="(340,170)"/>
-    <wire from="(300,270)" to="(300,290)"/>
-    <wire from="(310,110)" to="(310,240)"/>
-    <wire from="(340,170)" to="(340,240)"/>
-    <wire from="(350,270)" to="(350,290)"/>
-    <wire from="(360,120)" to="(360,240)"/>
+    <wire from="(1060,100)" to="(1120,100)"/>
+    <wire from="(1060,120)" to="(1150,120)"/>
+    <wire from="(1060,140)" to="(1180,140)"/>
+    <wire from="(1060,250)" to="(1090,250)"/>
+    <wire from="(1060,270)" to="(1120,270)"/>
+    <wire from="(1060,290)" to="(1150,290)"/>
+    <wire from="(1060,310)" to="(1180,310)"/>
+    <wire from="(1060,410)" to="(1090,410)"/>
+    <wire from="(1060,430)" to="(1120,430)"/>
+    <wire from="(1060,450)" to="(1150,450)"/>
+    <wire from="(1060,470)" to="(1180,470)"/>
+    <wire from="(1060,560)" to="(1090,560)"/>
+    <wire from="(1060,580)" to="(1120,580)"/>
+    <wire from="(1060,600)" to="(1150,600)"/>
+    <wire from="(1060,620)" to="(1180,620)"/>
+    <wire from="(1060,80)" to="(1090,80)"/>
+    <wire from="(1090,250)" to="(1090,320)"/>
+    <wire from="(1090,320)" to="(1090,410)"/>
+    <wire from="(1090,320)" to="(1220,320)"/>
+    <wire from="(1090,410)" to="(1090,560)"/>
+    <wire from="(1090,80)" to="(1090,250)"/>
+    <wire from="(1120,100)" to="(1120,270)"/>
+    <wire from="(1120,270)" to="(1120,360)"/>
+    <wire from="(1120,360)" to="(1120,430)"/>
+    <wire from="(1120,360)" to="(1250,360)"/>
+    <wire from="(1120,430)" to="(1120,580)"/>
+    <wire from="(1150,120)" to="(1150,290)"/>
+    <wire from="(1150,290)" to="(1150,400)"/>
+    <wire from="(1150,400)" to="(1150,450)"/>
+    <wire from="(1150,400)" to="(1280,400)"/>
+    <wire from="(1150,450)" to="(1150,600)"/>
+    <wire from="(1180,140)" to="(1180,310)"/>
+    <wire from="(1180,310)" to="(1180,440)"/>
+    <wire from="(1180,440)" to="(1180,470)"/>
+    <wire from="(1180,440)" to="(1310,440)"/>
+    <wire from="(1180,470)" to="(1180,620)"/>
+    <wire from="(1250,320)" to="(1250,360)"/>
+    <wire from="(1280,320)" to="(1280,400)"/>
+    <wire from="(130,260)" to="(140,260)"/>
+    <wire from="(130,290)" to="(150,290)"/>
+    <wire from="(130,320)" to="(150,320)"/>
+    <wire from="(130,350)" to="(140,350)"/>
+    <wire from="(1310,320)" to="(1310,440)"/>
+    <wire from="(140,350)" to="(140,600)"/>
+    <wire from="(140,600)" to="(160,600)"/>
+    <wire from="(140,80)" to="(140,260)"/>
+    <wire from="(140,80)" to="(160,80)"/>
+    <wire from="(150,100)" to="(150,290)"/>
+    <wire from="(150,100)" to="(160,100)"/>
+    <wire from="(150,320)" to="(150,580)"/>
+    <wire from="(150,580)" to="(160,580)"/>
+    <wire from="(370,640)" to="(380,640)"/>
+    <wire from="(380,100)" to="(430,100)"/>
+    <wire from="(380,120)" to="(410,120)"/>
+    <wire from="(380,140)" to="(390,140)"/>
+    <wire from="(380,580)" to="(470,580)"/>
+    <wire from="(380,600)" to="(510,600)"/>
+    <wire from="(380,620)" to="(550,620)"/>
+    <wire from="(380,640)" to="(590,640)"/>
+    <wire from="(380,80)" to="(620,80)"/>
+    <wire from="(390,140)" to="(390,560)"/>
+    <wire from="(390,560)" to="(620,560)"/>
+    <wire from="(410,120)" to="(410,410)"/>
+    <wire from="(410,410)" to="(620,410)"/>
+    <wire from="(430,100)" to="(430,250)"/>
+    <wire from="(430,250)" to="(620,250)"/>
+    <wire from="(470,100)" to="(470,270)"/>
+    <wire from="(470,100)" to="(620,100)"/>
+    <wire from="(470,270)" to="(470,430)"/>
+    <wire from="(470,270)" to="(620,270)"/>
+    <wire from="(470,430)" to="(470,580)"/>
+    <wire from="(470,430)" to="(620,430)"/>
+    <wire from="(470,580)" to="(620,580)"/>
+    <wire from="(510,120)" to="(510,290)"/>
+    <wire from="(510,120)" to="(620,120)"/>
+    <wire from="(510,290)" to="(510,450)"/>
+    <wire from="(510,290)" to="(620,290)"/>
+    <wire from="(510,450)" to="(510,600)"/>
+    <wire from="(510,450)" to="(620,450)"/>
+    <wire from="(510,600)" to="(620,600)"/>
+    <wire from="(550,140)" to="(550,310)"/>
+    <wire from="(550,140)" to="(620,140)"/>
+    <wire from="(550,310)" to="(550,470)"/>
+    <wire from="(550,310)" to="(620,310)"/>
+    <wire from="(550,470)" to="(550,620)"/>
+    <wire from="(550,470)" to="(620,470)"/>
+    <wire from="(550,620)" to="(620,620)"/>
+    <wire from="(590,160)" to="(590,330)"/>
+    <wire from="(590,160)" to="(620,160)"/>
+    <wire from="(590,330)" to="(590,490)"/>
+    <wire from="(590,330)" to="(620,330)"/>
+    <wire from="(590,490)" to="(590,640)"/>
+    <wire from="(590,490)" to="(620,490)"/>
+    <wire from="(590,640)" to="(620,640)"/>
   </circuit>
   <circuit name="ROM0">
     <a name="appearance" val="logisim_evolution"/>
@@ -1441,17 +1311,17 @@
     <a name="simulationFrequency" val="1.0"/>
     <appear>
       <rect height="3" stroke="none" width="10" x="50" y="59"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="64">D0</text>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="64">In0</text>
       <rect height="3" stroke="none" width="10" x="50" y="79"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="84">D1</text>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="84">In1</text>
       <rect height="3" stroke="none" width="10" x="260" y="59"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="64">D00</text>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="64">Ou0</text>
       <rect height="3" stroke="none" width="10" x="260" y="79"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="84">D01</text>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="84">Ou1</text>
       <rect height="3" stroke="none" width="10" x="260" y="99"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="104">D02</text>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="104">Ou2</text>
       <rect height="3" stroke="none" width="10" x="260" y="119"/>
-      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="124">D03</text>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="124">Ou3</text>
       <rect height="20" stroke="none" width="200" x="60" y="130"/>
       <rect fill="none" height="100" stroke="#000000" stroke-width="2" width="200" x="60" y="50"/>
       <text dominant-baseline="alphabetic" fill="#ffffff" font-family="Dialog" font-size="14" font-weight="bold" text-anchor="middle" x="160" y="144">DedicatedDecoder</text>
@@ -1465,73 +1335,202 @@
     </appear>
     <comp lib="0" loc="(140,200)" name="Pin">
       <a name="appearance" val="classic"/>
-      <a name="label" val="D0"/>
+      <a name="label" val="In0"/>
     </comp>
     <comp lib="0" loc="(140,250)" name="Pin">
       <a name="appearance" val="classic"/>
-      <a name="label" val="D1"/>
+      <a name="label" val="In1"/>
     </comp>
     <comp lib="0" loc="(410,120)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="west"/>
-      <a name="label" val="D00"/>
+      <a name="label" val="Ou0"/>
       <a name="output" val="true"/>
     </comp>
     <comp lib="0" loc="(410,200)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="west"/>
-      <a name="label" val="D01"/>
+      <a name="label" val="Ou1"/>
       <a name="output" val="true"/>
     </comp>
     <comp lib="0" loc="(410,280)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="west"/>
-      <a name="label" val="D02"/>
+      <a name="label" val="Ou2"/>
       <a name="output" val="true"/>
     </comp>
     <comp lib="0" loc="(410,360)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="west"/>
-      <a name="label" val="D03"/>
+      <a name="label" val="Ou3"/>
       <a name="output" val="true"/>
     </comp>
     <comp lib="1" loc="(350,120)" name="AND Gate">
-      <a name="label" val="Bl0"/>
+      <a name="label" val="CH0"/>
       <a name="negate0" val="true"/>
       <a name="negate1" val="true"/>
     </comp>
     <comp lib="1" loc="(350,200)" name="AND Gate">
-      <a name="label" val="Bl1"/>
-      <a name="negate0" val="true"/>
-    </comp>
-    <comp lib="1" loc="(350,280)" name="AND Gate">
-      <a name="label" val="Bl2"/>
+      <a name="label" val="CH1"/>
       <a name="negate1" val="true"/>
     </comp>
+    <comp lib="1" loc="(350,280)" name="AND Gate">
+      <a name="label" val="CH2"/>
+      <a name="negate0" val="true"/>
+    </comp>
     <comp lib="1" loc="(350,360)" name="AND Gate">
-      <a name="label" val="Bl4"/>
+      <a name="label" val="CH3"/>
     </comp>
     <wire from="(140,200)" to="(250,200)"/>
     <wire from="(140,250)" to="(200,250)"/>
     <wire from="(200,100)" to="(200,180)"/>
     <wire from="(200,100)" to="(290,100)"/>
     <wire from="(200,180)" to="(200,250)"/>
-    <wire from="(200,180)" to="(290,180)"/>
+    <wire from="(200,180)" to="(300,180)"/>
     <wire from="(200,250)" to="(200,260)"/>
     <wire from="(200,260)" to="(200,340)"/>
-    <wire from="(200,260)" to="(300,260)"/>
+    <wire from="(200,260)" to="(290,260)"/>
     <wire from="(200,340)" to="(300,340)"/>
     <wire from="(250,140)" to="(250,200)"/>
     <wire from="(250,140)" to="(290,140)"/>
     <wire from="(250,200)" to="(250,220)"/>
     <wire from="(250,220)" to="(250,300)"/>
-    <wire from="(250,220)" to="(300,220)"/>
+    <wire from="(250,220)" to="(290,220)"/>
     <wire from="(250,300)" to="(250,380)"/>
-    <wire from="(250,300)" to="(290,300)"/>
+    <wire from="(250,300)" to="(300,300)"/>
     <wire from="(250,380)" to="(300,380)"/>
     <wire from="(350,120)" to="(410,120)"/>
     <wire from="(350,200)" to="(410,200)"/>
     <wire from="(350,280)" to="(410,280)"/>
     <wire from="(350,360)" to="(410,360)"/>
+  </circuit>
+  <circuit name="OutputEnable">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="OutputEnable"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <appear>
+      <rect height="3" stroke="none" width="10" x="50" y="59"/>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="64">B</text>
+      <rect height="3" stroke="none" width="10" x="50" y="79"/>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="84">L0</text>
+      <rect height="3" stroke="none" width="10" x="50" y="99"/>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="104">L1</text>
+      <rect height="3" stroke="none" width="10" x="50" y="119"/>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="124">L2</text>
+      <rect height="3" stroke="none" width="10" x="50" y="139"/>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="144">L3</text>
+      <rect height="3" stroke="none" width="10" x="260" y="59"/>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="64">L00</text>
+      <rect height="3" stroke="none" width="10" x="260" y="79"/>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="84">L01</text>
+      <rect height="3" stroke="none" width="10" x="260" y="99"/>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="104">L02</text>
+      <rect height="3" stroke="none" width="10" x="260" y="119"/>
+      <text dominant-baseline="alphabetic" fill="#404040" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="124">L03</text>
+      <rect height="20" stroke="none" width="200" x="60" y="150"/>
+      <rect fill="none" height="120" stroke="#000000" stroke-width="2" width="200" x="60" y="50"/>
+      <text dominant-baseline="alphabetic" fill="#ffffff" font-family="Dialog" font-size="14" font-weight="bold" text-anchor="middle" x="160" y="164">OutputEnable</text>
+      <circ-anchor facing="east" x="270" y="60"/>
+      <circ-port dir="in" pin="160,80" x="50" y="80"/>
+      <circ-port dir="in" pin="210,90" x="50" y="100"/>
+      <circ-port dir="in" pin="260,100" x="50" y="120"/>
+      <circ-port dir="in" pin="310,110" x="50" y="140"/>
+      <circ-port dir="in" pin="90,80" x="50" y="60"/>
+      <circ-port dir="out" pin="150,280" x="270" y="60"/>
+      <circ-port dir="out" pin="200,280" x="270" y="80"/>
+      <circ-port dir="out" pin="250,280" x="270" y="100"/>
+      <circ-port dir="out" pin="300,280" x="270" y="120"/>
+    </appear>
+    <comp lib="0" loc="(150,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="north"/>
+      <a name="label" val="L00"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="0" loc="(160,80)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="south"/>
+      <a name="label" val="L0"/>
+    </comp>
+    <comp lib="0" loc="(200,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="north"/>
+      <a name="label" val="L01"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="0" loc="(210,90)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="south"/>
+      <a name="label" val="L1"/>
+    </comp>
+    <comp lib="0" loc="(250,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="north"/>
+      <a name="label" val="L02"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="0" loc="(260,100)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="south"/>
+      <a name="label" val="L2"/>
+    </comp>
+    <comp lib="0" loc="(300,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="north"/>
+      <a name="label" val="L03"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="0" loc="(310,110)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="south"/>
+      <a name="label" val="L3"/>
+    </comp>
+    <comp lib="0" loc="(90,80)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="south"/>
+      <a name="label" val="B"/>
+    </comp>
+    <comp lib="1" loc="(150,260)" name="AND Gate">
+      <a name="facing" val="south"/>
+      <a name="label" val="Li0"/>
+      <a name="labelfont" val="SansSerif plain 7"/>
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(200,260)" name="AND Gate">
+      <a name="facing" val="south"/>
+      <a name="label" val="Li1"/>
+      <a name="labelfont" val="SansSerif plain 7"/>
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(250,260)" name="AND Gate">
+      <a name="facing" val="south"/>
+      <a name="label" val="Li2"/>
+      <a name="labelfont" val="SansSerif plain 7"/>
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(300,260)" name="AND Gate">
+      <a name="facing" val="south"/>
+      <a name="label" val="Li3"/>
+      <a name="labelfont" val="SansSerif plain 7"/>
+      <a name="size" val="30"/>
+    </comp>
+    <wire from="(140,160)" to="(140,230)"/>
+    <wire from="(140,160)" to="(190,160)"/>
+    <wire from="(150,260)" to="(150,280)"/>
+    <wire from="(160,80)" to="(160,230)"/>
+    <wire from="(190,160)" to="(190,230)"/>
+    <wire from="(190,160)" to="(240,160)"/>
+    <wire from="(200,260)" to="(200,280)"/>
+    <wire from="(210,90)" to="(210,230)"/>
+    <wire from="(240,160)" to="(240,230)"/>
+    <wire from="(240,160)" to="(290,160)"/>
+    <wire from="(250,260)" to="(250,280)"/>
+    <wire from="(260,100)" to="(260,230)"/>
+    <wire from="(290,160)" to="(290,230)"/>
+    <wire from="(300,260)" to="(300,280)"/>
+    <wire from="(310,110)" to="(310,230)"/>
+    <wire from="(90,160)" to="(140,160)"/>
+    <wire from="(90,80)" to="(90,160)"/>
   </circuit>
 </project>
