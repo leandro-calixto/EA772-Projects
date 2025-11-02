@@ -1,0 +1,253 @@
+\section{Contador com Carga Síncrona}
+\label{sec:Contador}
+
+O projeto de um contador possui diversas aplicações em circuitos digitais. Sua função é gerar sinais eletrônicos baseados em uma dada frequência, permitindo realizar contagens e, a partir delas, executar operações subsequentes.
+
+\subsection{Descrição do Projeto}
+
+O contador proposto e implementado é descrito pela Máquina de Estados Finitos (MEF) ilustrada na Figura~\ref{fig:MEF}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.6\textwidth]{Imagens/Project3/MEF.png}
+  \caption{MEF de um contador com carga síncrona e entrada de um número arbitrário.}
+  \label{fig:MEF}
+\end{figure}
+
+A MEF implementada corresponde a um contador de 4 bits, que cicla de $0000$ até $1111$, com a possibilidade de receber externamente um valor de entrada \textbf{abcd}, permitindo inicializar a contagem a partir de qualquer número.
+
+\subsection{Circuito Sequencial}
+
+Para realizar e armazenar a contagem dos 16 estados, foi utilizado um sistema sequencial composto por quatro Flip-Flops do tipo D.  
+A tabela de excitação desse modelo é apresentada a seguir:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c|c}
+\textbf{D} & \textbf{Estado Atual} & \textbf{Próximo Estado} \\
+\hline
+0 & $Q_n$ & 0 \\
+1 & $Q_n$ & 1 \\
+\end{tabular}
+\end{center}
+
+Para garantir o comportamento síncrono, a entrada de clock de todos os Flip-Flops foi conectada ao mesmo sinal de pulso.
+
+A tabela a seguir descreve as entradas ($D_3$–$D_0$) e as saídas ($Q_3$–$Q_0$) de cada Flip-Flop para todos os estados do contador:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|cccc|cccc}
+\textbf{Decimal} & $Q_3$ & $Q_2$ & $Q_1$ & $Q_0$ & $D_3$ & $D_2$ & $D_1$ & $D_0$ \\
+\hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+1 & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 \\
+2 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 \\
+3 & 0 & 0 & 1 & 1 & 0 & 1 & 0 & 0 \\
+4 & 0 & 1 & 0 & 0 & 0 & 1 & 0 & 1 \\
+5 & 0 & 1 & 0 & 1 & 0 & 1 & 1 & 0 \\
+6 & 0 & 1 & 1 & 0 & 0 & 1 & 1 & 1 \\
+7 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 0 \\
+8 & 1 & 0 & 0 & 0 & 1 & 0 & 0 & 1 \\
+9 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 \\
+10 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 1 \\
+11 & 1 & 0 & 1 & 1 & 1 & 1 & 0 & 0 \\
+12 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 1 \\
+13 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 0 \\
+14 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
+15 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+\end{tabular}
+\end{center}
+
+A partir desta tabela verdade, foram obtidos os Mapas de Karnaugh e as respectivas funções lógicas simplificadas para cada entrada $D_i$, representadas na Figura .
+
+
+\begin{figure}[h!]
+\centering
+
+% usa 4 minipages de 0.24 para caber lado a lado
+\begin{minipage}{0.24\textwidth}
+\centering
+\begin{tikzpicture}[
+    karnaugh,disable bars,
+    x=1\kmunitlength,y=1\kmunitlength,
+    kmbar left sep=1\kmunitlength,
+    grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,
+    minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,
+    fill opacity=0.6,rectangle,draw}]
+\karnaughmap{4}{$D_3$}{{$Q_3$}{$Q_1$}{$Q_2$}{$Q_0$}}
+{0000000111111110}{
+\draw[kmbox] (-0.5,4.5)
+ node[below left]{\scriptsize $Q_3$, $Q_2$}
+ node[above right]{\scriptsize $Q_1$, $Q_0$}
+ +(-0.2,0.2) node[above left]{$D_3$};
+\draw (0,4) -- (-0.7,4.7);
+\foreach \x/\a in {0/00,1/01,2/11,3/10}{
+ \node at (\x+0.5,4.2) {\a};
+}
+\foreach \y/\a in {0/00,1/01,2/11,3/10}{
+ \node at (-0.4,-0.5-\y+4) {\a};
+}
+ \node[grp={LogisimKMapColor1}{0.8}{0.8}] at(2.5,2.5) {};
+ \node[grp={LogisimKMapColor2}{3.8}{0.8}] at(2,0.5) {};
+ \node[grp={LogisimKMapColor3}{1.8}{1.8}] at(1,1) {};
+ \node[grp={LogisimKMapColor4}{0.8}{1.8}] at(0.5,1) {};
+ \node[grp={LogisimKMapColor4}{0.8}{1.8}] at(3.5,1) {};
+}
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.24\textwidth}
+\centering
+\begin{tikzpicture}[
+    karnaugh,disable bars,
+    x=1\kmunitlength,y=1\kmunitlength,
+    kmbar left sep=1\kmunitlength,
+    grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,
+    minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,
+    fill opacity=0.6,rectangle,draw}]
+\karnaughmap{4}{$D_2$}{{$Q_3$}{$Q_1$}{$Q_2$}{$Q_0$}}
+{0011011000110110}{
+\draw[kmbox] (-0.5,4.5)
+ node[below left]{\scriptsize $Q_3$, $Q_2$}
+ node[above right]{\scriptsize $Q_1$, $Q_0$}
+ +(-0.2,0.2) node[above left]{$D_2$};
+\draw (0,4) -- (-0.7,4.7);
+\foreach \x/\a in {0/00,1/01,2/11,3/10}{
+ \node at (\x+0.5,4.2) {\a};
+}
+\foreach \y/\a in {0/00,1/01,2/11,3/10}{
+ \node at (-0.4,-0.5-\y+4) {\a};
+}
+ \node[grp={LogisimKMapColor1}{0.8}{0.8}] at(2.5,3.5) {};
+ \node[grp={LogisimKMapColor1}{0.8}{0.8}] at(2.5,0.5) {};
+ \node[grp={LogisimKMapColor2}{1.8}{1.8}] at(1,2) {};
+ \node[grp={LogisimKMapColor3}{0.8}{1.8}] at(0.5,2) {};
+ \node[grp={LogisimKMapColor3}{0.8}{1.8}] at(3.5,2) {};
+}
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.24\textwidth}
+\centering
+\begin{tikzpicture}[
+    karnaugh,disable bars,
+    x=1\kmunitlength,y=1\kmunitlength,
+    kmbar left sep=1\kmunitlength,
+    grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,
+    minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,
+    fill opacity=0.6,rectangle,draw}]
+\karnaughmap{4}{$D_1$}{{$Q_3$}{$Q_1$}{$Q_2$}{$Q_0$}}
+{0101101001011010}{
+\draw[kmbox] (-0.5,4.5)
+ node[below left]{\scriptsize $Q_3$, $Q_2$}
+ node[above right]{\scriptsize $Q_1$, $Q_0$}
+ +(-0.2,0.2) node[above left]{$D_1$};
+\draw (0,4) -- (-0.7,4.7);
+\foreach \x/\a in {0/00,1/01,2/11,3/10}{
+ \node at (\x+0.5,4.2) {\a};
+}
+\foreach \y/\a in {0/00,1/01,2/11,3/10}{
+ \node at (-0.4,-0.5-\y+4) {\a};
+}
+ \node[grp={LogisimKMapColor1}{0.8}{3.8}] at(1.5,2) {};
+ \node[grp={LogisimKMapColor2}{0.8}{3.8}] at(3.5,2) {};
+}
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.24\textwidth}
+\centering
+\begin{tikzpicture}[
+    karnaugh,disable bars,
+    x=1\kmunitlength,y=1\kmunitlength,
+    kmbar left sep=1\kmunitlength,
+    grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,
+    minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,
+    fill opacity=0.6,rectangle,draw}]
+\karnaughmap{4}{$D_0$}{{$Q_3$}{$Q_1$}{$Q_2$}{$Q_0$}}
+{1010101010101010}{
+\draw[kmbox] (-0.5,4.5)
+ node[below left]{\scriptsize $Q_3$, $Q_2$}
+ node[above right]{\scriptsize $Q_1$, $Q_0$}
+ +(-0.2,0.2) node[above left]{$D_0$};
+\draw (0,4) -- (-0.7,4.7);
+\foreach \x/\a in {0/00,1/01,2/11,3/10}{
+ \node at (\x+0.5,4.2) {\a};
+}
+\foreach \y/\a in {0/00,1/01,2/11,3/10}{
+ \node at (-0.4,-0.5-\y+4) {\a};
+}
+ \node[grp={LogisimKMapColor1}{0.8}{3.8}] at(0.5,2) {};
+ \node[grp={LogisimKMapColor1}{0.8}{3.8}] at(3.5,2) {};
+}
+\end{tikzpicture}
+\end{minipage}
+
+\caption{Mapas de Karnaugh para $D_3$, $D_2$, $D_1$ e $D_0$.}
+\label{fig:kmap_carga}
+\end{figure}
+
+\vspace{0.5cm}
+
+\begin{center}
+\[
+\begin{aligned}
+D_3 &= \overline{Q_3} \cdot Q_2 \cdot Q_1 \cdot Q_0
+      + Q_3 \cdot \overline{Q_2}
+      + Q_3 \cdot \overline{Q_1}
+      + Q_3 \cdot \overline{Q_0}, \\[4pt]
+D_2 &= \overline{Q_2} \cdot Q_1 \cdot Q_0
+      + Q_2 \cdot \overline{Q_1}
+      + Q_2 \cdot \overline{Q_0}, \\[4pt]
+D_1 &= \overline{Q_1} \cdot Q_0
+      + Q_1 \cdot \overline{Q_0}, \\[4pt]
+D_0 &= \overline{Q_0}.
+\end{aligned}
+\]
+\end{center}
+
+Com isso, essa lógica do circuito sequencial foi encapsulada dentro de um bloco dedicado aos Flip Flops \ref{fig:FF}.
+
+\begin{figure}[h]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.5\textwidth]{Imagens/Project3/FlipFlops.png}}
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.45\textwidth]{Imagens/Project3/EncapFlipFlops.png}}
+    \caption{Implementação interna e encapsulamento das funções do FlipFlop no Logisim.}
+    \label{fig:FF}
+\end{figure}
+
+
+
+\subsection{Controle}
+
+Ainda no sistema, temos duas operações importantes a serem implementadas:
+
+\begin{itemize}
+    \item \textbf{Load carga} (LD): é um botão responsável por setar o dígito abcd no circuito. Ele fica como ativo baixo, e só interfere no sistema, por meio de portas and, quando acionado, mudando a saída \(Q_3\) para \(a\), \(Q_2\) para \(b\), \(Q_1\) para \(c\) e \(Q_0\) para \(d\). Com isso, ao carregar o próximo clock nos flip flops, o sinal que entrará será o da carga externa e eles continuarão o ciclo desse ponto.
+    \item \textbf{On/Off}: é o botão responsável por startar e parar o ciclo. A lógica dele é simples, um botão que ativa ou desativa um buffer tri state, o qual permite ou não a passagem do clock. Isto é, ele liga e deliga o sinal do clock. Poderia ter feito algo mais rebuscado, mas o logisim é fraco em componentes e liberdade de modificações.
+\end{itemize}
+
+A implementação do bloco de controle se encontra na Figura \ref{fig:Control}.
+
+\begin{figure}[h]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.6\textwidth]{Imagens/Project3/Control.png}}
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.3\textwidth]{Imagens/Project3/EncapControl.png}}
+    \caption{Implementação e encapsulamento da função de controle no Logisim.}
+    \label{fig:Control}
+\end{figure}
+
+
+O bloco recebe os sinais \(Q_i\) de saída dos Flip Flops e opera em cima deles se o LD estiver ativado, senão, é como ele estivesse invisível.
+
+Com essa lógica, foi implementado o circuito inteiro. Veja a Figura \ref{fig:Circuito3} para entendimento.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\textwidth]{Imagens/Project3/Contador.png}
+  \caption{Contador completo implementado com 4 FlipFlops do tip D.}
+  \label{fig:Circuito3}
+\end{figure}

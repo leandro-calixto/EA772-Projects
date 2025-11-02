@@ -1,0 +1,409 @@
+\section{Unidade Lógica e Aritmética}
+\label{sec:ULA}
+
+Este projeto tem como objetivo a implementação de uma Unidade Lógica e Aritmética (ULA) de 4 bits, projetada para executar operações fundamentais de aritmética inteira, incluindo adição, subtração com representação em complemento de dois e operações de complemento. A ULA constitui um componente essencial da arquitetura de processadores, sendo responsável pelo processamento de dados em nível aritmético e lógico.
+
+Para uma compreensão clara da implementação, a descrição será organizada de forma sequencial, abordando cada bloco funcional separadamente.
+
+\subsection{Entradas e Interface do Sistema}
+\label{subsec:entradas}
+
+A operação da ULA inicia-se com a definição dos operandos de entrada, representados por dois números binários de 4 bits cada: x[3..0] e y[3..0], conforme ilustrado na Figura \ref{fig:Entrance}. Estes valores constituem os dados primários para as operações a serem executadas pela unidade.
+
+Complementarmente, o sistema requer um seletor de operação, representado pela entrada F[3..0], também apresentada na Figura \ref{fig:Entrance}. Este barramento de função é responsável por codificar a operação desejada, permitindo que a ULA execute diferentes cálculos com base na mesma estrutura física de hardware.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.15\textwidth]{Imagens/Project2/Entradas.png}
+  \caption{Interface de entradas do circuito da ULA, mostrando os operandos x[3..0] e y[3..0] e o seletor de operação F[3..0].}
+  \label{fig:Entrance}
+\end{figure}
+
+
+\subsection{Decodificador}
+\label{subsec:decodificador}
+
+Após a definição dos operandos de entrada, o sistema requer um mecanismo de controle para orquestrar as operações a serem executadas. Para esta finalidade, foi desenvolvido um \textbf{Decodificador Dedicado} específico para a ULA.
+
+Este decodificador constitui um circuito combinacional que, baseado na função de 4 bits F[3..0], ativa os blocos funcionais e controla o fluxo de dados na ULA. As saídas do decodificador são definidas como:
+
+\begin{itemize}
+    \item \textbf{Cx}: Ativa o complemento da entrada x[3..0] (ativo alto)
+    \item \textbf{Cy}: Ativa o complemento da entrada y[3..0] (ativo alto) 
+    \item \textbf{Zy}: Zera a entrada y[3..0] (ativo baixo)
+    \item \textbf{Carry}: Habilita o carry de entrada na ULA (ativo alto)
+\end{itemize}
+
+Considerando a liberdade de projeto na definição do mapeamento de funções, optou-se por uma abordagem que prioriza a simplicidade lógica e a simetria visual, resultando em uma tabela de Karnaugh com padrões claros e facilmente implementáveis. A tabela de decodificação resultante é apresentada a seguir:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{cccc|cccc|c}
+$F3$ & $F2$ & $F1$ & $F0$ & $Cx$ & $Cy$ & $Zy$ & $Carry$ & \textbf{Operação} \\
+\hline
+0 & 0 & 0 & 0 & 0 & $\phi$ & 1 & 0 & $X$ \\
+0 & 0 & 0 & 1 & 1 & $\phi$ & 1 & 0 & $\overline{X}$ \\
+0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & $X + Y$ \\
+0 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & $X + \overline{Y}$ \\
+0 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & $\overline{X} + Y$ \\
+0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & $\overline{X} + \overline{Y}$ \\
+0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & -- \\
+0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & -- \\
+\noalign{\vskip 2pt}
+\cdashline{1-9}
+\noalign{\vskip 2pt}
+1 & 0 & 0 & 0 & 0 & $\phi$ & 1 & 1 & $X + 1$ \\
+1 & 0 & 0 & 1 & 1 & $\phi$ & 1 & 1 & $\overline{X} + 1$ \\
+1 & 0 & 1 & 0 & 0 & 0 & 0 & 1 & $X + Y + 1$ \\
+1 & 0 & 1 & 1 & 0 & 1 & 0 & 1 & $X + \overline{Y} + 1$ \\
+1 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & $\overline{X} + Y + 1$ \\
+1 & 1 & 0 & 1 & 1 & 1 & 0 & 1 & $\overline{X} + \overline{Y} + 1$ \\
+1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & -- \\
+1 & 1 & 1 & 1 & 0 & 0 & 0 & 1 & -- \\
+\end{tabular}
+\end{center}
+
+Para otimização do circuito, foram elaborados os mapas de Karnaugh para cada saída do decodificador:
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}{0.24\textwidth}
+\centering
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,minimum height=#3\kmunitlength,
+rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
+\karnaughmap{4}{$Cx$}{{$F3$}{$F1$}{$F2$}{$F0$}}
+{0111000001110000}{
+\draw[kmbox] (-0.5,4.5)
+   node[below left]{\scriptsize $F3$, $F2$}
+   node[above right]{\scriptsize $F1$, $F0$} +(-0.2,0.2)
+   node[above left]{$Cx$};
+\draw (0,4) -- (-0.7,4.7);
+\foreach \x/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (\x+0.5,4.2) {\1};
+}
+\foreach \y/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (-0.4,-0.5-\y+4) {\1};
+}
+\node[grp={LogisimKMapColor1}{0.8}{3.8}] at(1.5,2) {};
+\node[grp={LogisimKMapColor2}{1.8}{1.8}] at(1,2) {};
+}
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.24\textwidth}
+\centering
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,minimum height=#3\kmunitlength,
+rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
+\karnaughmap{4}{$Cy$}{{$F3$}{$F1$}{$F2$}{$F0$}}
+{0001010000010100}{
+\draw[kmbox] (-0.5,4.5)
+   node[below left]{\scriptsize $F3$, $F2$}
+   node[above right]{\scriptsize $F1$, $F0$} +(-0.2,0.2)
+   node[above left]{$Cy$};
+\draw (0,4) -- (-0.7,4.7);
+\foreach \x/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (\x+0.5,4.2) {\1};
+}
+\foreach \y/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (-0.4,-0.5-\y+4) {\1};
+}
+\node[grp={LogisimKMapColor1}{0.8}{0.8}] at(2.5,3.5) {};
+\node[grp={LogisimKMapColor1}{0.8}{0.8}] at(2.5,0.5) {};
+\node[grp={LogisimKMapColor2}{0.8}{1.8}] at(1.5,2) {};
+}
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.24\textwidth}
+\centering
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,minimum height=#3\kmunitlength,
+rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
+\karnaughmap{4}{$Zy$}{{$F3$}{$F1$}{$F2$}{$F0$}}
+{1100000011000000}{
+\draw[kmbox] (-0.5,4.5)
+   node[below left]{\scriptsize $F3$, $F2$}
+   node[above right]{\scriptsize $F1$, $F0$} +(-0.2,0.2)
+   node[above left]{$Zy$};
+\draw (0,4) -- (-0.7,4.7);
+\foreach \x/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (\x+0.5,4.2) {\1};
+}
+\foreach \y/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (-0.4,-0.5-\y+4) {\1};
+}
+\node[grp={LogisimKMapColor1}{1.8}{0.8}] at(1,3.5) {};
+\node[grp={LogisimKMapColor1}{1.8}{0.8}] at(1,0.5) {};
+}
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.24\textwidth}
+\centering
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,minimum height=#3\kmunitlength,
+rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
+\karnaughmap{4}{$Carry$}{{$F3$}{$F1$}{$F2$}{$F0$}}
+{0000000011111111}{
+\draw[kmbox] (-0.5,4.5)
+   node[below left]{\scriptsize $F3$, $F2$}
+   node[above right]{\scriptsize $F1$, $F0$} +(-0.2,0.2)
+   node[above left]{$Carry$};
+\draw (0,4) -- (-0.7,4.7);
+\foreach \x/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (\x+0.5,4.2) {\1};
+}
+\foreach \y/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (-0.4,-0.5-\y+4) {\1};
+}
+\node[grp={LogisimKMapColor1}{3.8}{1.8}] at(2,1) {};
+}
+\end{tikzpicture}
+\end{minipage}
+\caption{Mapas de Karnaugh para $Cx$, $Cy$, $Zy$ e $Carry$.}
+\end{figure}
+
+
+A partir da análise dos mapas de Karnaugh, obtiveram-se as seguintes expressões booleanas mínimas para cada saída:
+
+\begin{align*}
+Cx     &= \overline{F1} \cdot F0 + F2 \cdot \overline{F1} \\
+Cy     &= \overline{F2} \cdot F1 \cdot F0 + F2 \cdot \overline{F1} \cdot F0 \\
+Zy     &= \overline{F2} \cdot \overline{F1} \\
+Carry     &= F3
+\end{align*}
+
+A implementação física do decodificador, baseada nessas expressões simplificadas, é apresentada na Figura \ref{fig:Decod}.
+
+\begin{figure}[h]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.5\textwidth]{Imagens/Project2/Decoder.png}}
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.45\textwidth]{Imagens/Project2/EncapDecoder.png}}
+    \caption{Implementação e encapsulamento da função de decodificação no Logisim.}
+    \label{fig:Decod}
+\end{figure}
+
+
+\subsection{Bloco Complementar}
+Este bloco recebe as entradas de trabalho ($x[3..0]$ e $y[3..0]$) e, a partir de um comando \(C_i\), realiza ou não o complemento bit a bit dessas entradas. A implementação é feita inicialmente para um único bit e replicada para os demais, conforme a tabela verdade a seguir:
+
+\begin{center}
+\begin{tabular}{cc|c}
+$In0$ & $Ci$ & $Ou0$ \\
+\hline
+0 & 0 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 0 \\
+\end{tabular}
+\end{center}
+
+Com base nessa tabela, obtém-se o seguinte mapa de Karnaugh:
+
+\begin{center}
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,minimum height=#3\kmunitlength,
+rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
+\karnaughmap{2}{$Ou0$}{{$In0$}{$Ci$}}
+{0110}{
+\draw[kmbox] (-0.5,2.5)
+   node[below left]{\scriptsize $In0$}
+   node[above right]{\scriptsize $Ci$} +(-0.2,0.2)
+   node[above left]{\scriptsize $Ou0$};
+\draw (0,2) -- (-0.7,2.7);
+\foreach \x/\1 in {0/0,1/1} {
+   \node at (\x+0.5,2.2) {\1};
+}
+\foreach \y/\1 in {0/0,1/1} {
+   \node at (-0.4,-0.5-\y+2) {\1};
+}
+   \node[grp={LogisimKMapColor1}{0.8}{0.8}] at(1.5,1.5) {};
+   \node[grp={LogisimKMapColor2}{0.8}{0.8}] at(0.5,0.5) {};
+}
+\end{tikzpicture}
+\end{center}
+
+A expressão mínima resultante é:
+\begin{align*}
+   Ou_0 =  \overline{In_0} \cdot Ci + In_0 \cdot \overline{Ci} = In_0 \oplus Ci
+\end{align*}
+
+Assim, sua implementação replicada para os quatro bits segue o diagrama da Figura \ref{fig:Complementar}.
+
+\begin{figure}[h]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.5\textwidth]{Imagens/Project2/Complementar.png}}
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.45\textwidth]{Imagens/Project2/EncapComplementar.png}}
+    \caption{Implementação e encapsulamento da função de decodificação no Logisim.}
+    \label{fig:Complementar}
+\end{figure}
+
+
+\subsection{Bloco Reset}
+Além da operação complementar, o projeto especifica um bloco adicional para zerar a entrada $y[3..0]$. Assim, logo após a saída do complementar, foi adicionada uma lógica que, a partir de uma entrada ativa em nível baixo, permite zerar ou não esse conjunto de bits, conforme mostrado na Figura \ref{fig:Reset}.
+
+\begin{figure}[h]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.5\textwidth]{Imagens/Project2/Reset.png}}
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.45\textwidth]{Imagens/Project2/EncapReset.png}}
+    \caption{Implementação e encapsulamento da função de Reset no Logisim.}
+    \label{fig:Reset}
+\end{figure}
+
+
+\subsection{Somador Completo}
+O somador completo é responsável pela operação de soma entre duas entradas de 4 bits. É importante observar que a subtração também pode ser obtida a partir de uma soma, aplicando o complemento de base ao número negativo. Dessa forma, o mesmo circuito serve tanto para soma quanto para subtração.
+
+A operação é realizada bit a bit, com um $Carry_{in}$ de entrada e um $Carry_{out}$ de saída, de acordo com a tabela verdade abaixo:
+
+\begin{center}
+\begin{tabular}{ccc|cc}
+$Cin$ & $Xi$ & $Yi$ & $S$ & $Cou$ \\
+\hline
+0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 1 & 0 \\
+0 & 1 & 0 & 1 & 0 \\
+0 & 1 & 1 & 0 & 1 \\
+1 & 0 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 & 1 \\
+1 & 1 & 0 & 0 & 1 \\
+1 & 1 & 1 & 1 & 1 \\
+\end{tabular}
+\end{center}
+
+A partir dela, são obtidos os seguintes mapas de Karnaugh, representando as funções $S$ e $C_{out}$:
+
+\begin{center}
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,minimum height=#3\kmunitlength,
+rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
+\karnaughmap{3}{$S$}{{$Xi$}{$Cin$}{$Yi$}}
+{01101001}{
+\draw[kmbox] (-0.5,2.5)
+   node[below left]{\scriptsize $Cin$}
+   node[above right]{\scriptsize $Xi$, $Yi$} +(-0.2,0.2)
+   node[above left]{\scriptsize $S$};
+\draw (0,2) -- (-0.7,2.7);
+\foreach \x/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (\x+0.5,2.2) {\1};
+}
+\foreach \y/\1 in {0/0,1/1} {
+   \node at (-0.4,-0.5-\y+2) {\1};
+}
+   \node[grp={LogisimKMapColor1}{0.8}{0.8}] at(1.5,1.5) {};
+   \node[grp={LogisimKMapColor2}{0.8}{0.8}] at(3.5,1.5) {};
+   \node[grp={LogisimKMapColor3}{0.8}{0.8}] at(0.5,0.5) {};
+   \node[grp={LogisimKMapColor4}{0.8}{0.8}] at(2.5,0.5) {};
+}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{#1,fill=#1!30,minimum width=#2\kmunitlength,minimum height=#3\kmunitlength,
+rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
+\karnaughmap{3}{$Cou$}{{$Xi$}{$Cin$}{$Yi$}}
+{00010111}{
+\draw[kmbox] (-0.5,2.5)
+   node[below left]{\scriptsize $Cin$}
+   node[above right]{\scriptsize $Xi$, $Yi$} +(-0.2,0.2)
+   node[above left]{\scriptsize $Cou$};
+\draw (0,2) -- (-0.7,2.7);
+\foreach \x/\1 in {0/00,1/01,2/11,3/10} {
+   \node at (\x+0.5,2.2) {\1};
+}
+\foreach \y/\1 in {0/0,1/1} {
+   \node at (-0.4,-0.5-\y+2) {\1};
+}
+   \node[grp={LogisimKMapColor1}{0.8}{1.8}] at(2.5,1) {};
+   \node[grp={LogisimKMapColor2}{1.8}{0.8}] at(2,0.5) {};
+   \node[grp={LogisimKMapColor3}{1.8}{0.8}] at(3,0.5) {};
+}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+As expressões minimizadas resultantes são:
+\begin{align*}
+   S &= \overline{Cin} \cdot \overline{Xi} \cdot Yi
+      + \overline{Cin} \cdot Xi \cdot \overline{Yi}
+      + Cin \cdot \overline{Xi} \cdot \overline{Yi}
+      + Cin \cdot Xi \cdot Yi \\
+   Cou &= Xi \cdot Yi + Cin \cdot Yi + Cin \cdot Xi
+\end{align*}
+
+A implementação física de cada somador parcial é mostrada na Figura \ref{fig:HalfAdder}.
+
+\begin{figure}[h]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.5\textwidth]{Imagens/Project2/HalfAdder.png}}
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.45\textwidth]{Imagens/Project2/EncapHalfAdder.png}}
+    \caption{Implementação e encapsulamento de uma soma parcial bit a bit no Logisim.}
+    \label{fig:HalfAdder}
+\end{figure}
+
+A soma completa de 4 bits é obtida pela junção de quatro somadores parciais, conectados em cascata dos bits menos significativos aos mais significativos, conforme a Figura \ref{fig:FullfAdder}.
+
+\begin{figure}[h]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.6\textwidth]{Imagens/Project2/FullAdder.png}}
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.35\textwidth]{Imagens/Project2/EncapFullAdder.png}}
+    \caption{Implementação e encapsulamento da junção de somadores parciais para formar a soma total de uma entrada de 4 bits.}
+    \label{fig:FullAdder}
+\end{figure}
+
+
+\subsection{Flags}
+O projeto da ULA também exige a geração de \textit{flags} que indicam condições específicas do resultado da operação aritmética. Para isso, foi desenvolvido um bloco de flags, localizado imediatamente após o somador completo, consolidando todas as operações em um único ponto de processamento. 
+
+Considerando as saídas $S[3..0]$ do somador e os sinais de carry intermediário $C_{22}$ e $C_{33}$, as flags são definidas da seguinte maneira:
+
+\begin{tabular}{c|c|l}
+\textbf{Flag} & \textbf{Expressão} & \textbf{Significado} \\
+\hline
+N & $S_3$ & Indica que o resultado é negativo \\
+V & $C_{22} \oplus C_{33}$ & Indica ocorrência de overflow \\
+Z & $\overline{S_3} \cdot \overline{S_2} \cdot \overline{S_1} \cdot \overline{S_0}$ & Indica que o resultado é zero \\
+C & $C_{33}$ & Indica ocorrência de carry do bit mais significativo \\
+\hline
+\end{tabular}
+
+Devido a vasta discussão de tais operações em sala de aula, a implementação física do bloco de flags dispensa a elaboração de tabela verdade, seguida do mapa de karnaugh, está ilustrada na Figura \ref{fig:Flags}.
+
+\begin{figure}[h]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.6\textwidth]{Imagens/Project2/Flags.png}}
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.35\textwidth]{Imagens/Project2/EncapFlags.png}}
+    \caption{Implementação e encapsulamento das flags na saída do somador completo.}
+    \label{fig:Flags}
+\end{figure}
+
+Após a criação de todos os periféricos da ULA, a sua montagem final foi feita conforme a Figura \ref{fig:ULA}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=1.0\textwidth]{Imagens/Project2/ULA.png}
+  \caption{Projeto final da ULA de 4 bits.}
+  \label{fig:ULA}
+\end{figure}
+
+O que acontece com os números $x[3..0]$ e $y[3..0]$ são controlados pelas entradas $F[3..0]$. Ao final temos a saída $S[3..0]$ e, como controle, as flags ao lado.
+

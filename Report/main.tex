@@ -1,0 +1,27 @@
+% Exercicios para casa 1 - EA732
+% Author: Leandro Calixto da Silva
+
+\documentclass[12pt]{article}
+\include{Packages}
+\begin{document}
+
+% Cabeçalho com logotipo
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyhead[L]{\hspace{-1.5cm}\includegraphics[height=1.5cm]{Imagens/LogoUnicamp.png}}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\include{Content/0-Capa}
+\tableofcontents
+\newpage
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{Content/1-Projeto1}
+\input{Content/2-Projeto2}
+\input{Content/3-Projeto3}
+
+\printbibliography
+
+\end{document}
