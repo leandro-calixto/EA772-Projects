@@ -7,37 +7,46 @@ O projeto de um contador possui diversas aplicações em circuitos digitais. Sua
 
 O contador proposto e implementado é descrito pela Máquina de Estados Finitos (MEF) ilustrada na Figura~\ref{fig:MEF}.
 
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.6\textwidth]{Imagens/Project3/MEF.png}
   \caption{MEF de um contador com carga síncrona e entrada de um número arbitrário.}
   \label{fig:MEF}
 \end{figure}
 
-A MEF implementada corresponde a um contador de 4 bits, que cicla de $0000$ até $1111$, com a possibilidade de receber externamente um valor de entrada \textbf{abcd}, permitindo inicializar a contagem a partir de qualquer número.
+A MEF implementada corresponde a um contador de 4 bits, que cicla de $0000$ até $1111$, com a possibilidade de receber externamente um valor de entrada \textbf{abcd}, permitindo inicializar/continuar a contagem a partir de qualquer número.
 
 \subsection{Circuito Sequencial}
 
-Para realizar e armazenar a contagem dos 16 estados, foi utilizado um sistema sequencial composto por quatro Flip-Flops do tipo D.  
-A tabela de excitação desse modelo é apresentada a seguir:
+Para implementar a contagem dos 16 estados, foi adotado um sistema sequencial baseado em quatro Flip-Flops do tipo D.  
+A excitação de cada Flip-Flop é apresentada de forma resumida na Tabela \ref{tab:FFD}.
 
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Tabela de excitação compacta Flip-Flop D.}
+\label{tab:FFD}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{c|c|c}
+\hline
 \textbf{D} & \textbf{Estado Atual} & \textbf{Próximo Estado} \\
 \hline
 0 & $Q_n$ & 0 \\
 1 & $Q_n$ & 1 \\
+\hline
 \end{tabular}
-\end{center}
+\end{table}
 
-Para garantir o comportamento síncrono, a entrada de clock de todos os Flip-Flops foi conectada ao mesmo sinal de pulso.
+Para assegurar o funcionamento síncrono do contador, a entrada de clock de todos os Flip-Flops foi conectada a um mesmo sinal de pulso.
 
-A tabela a seguir descreve as entradas ($D_3$–$D_0$) e as saídas ($Q_3$–$Q_0$) de cada Flip-Flop para todos os estados do contador:
+A Tabela \ref{tab:InOu} apresenta a relação completa entre as entradas ($D_3$–$D_0$) e as saídas ($Q_3$–$Q_0$) de cada Flip-Flop para todos os estados do contador.
 
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Tabela verdade para as entradas e saídas dos Flip-Flops.}
+\label{tab:InOu}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{c|cccc|cccc}
+\hline
 \textbf{Decimal} & $Q_3$ & $Q_2$ & $Q_1$ & $Q_0$ & $D_3$ & $D_2$ & $D_1$ & $D_0$ \\
 \hline
 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
@@ -56,13 +65,13 @@ A tabela a seguir descreve as entradas ($D_3$–$D_0$) e as saídas ($Q_3$–$Q_
 13 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 0 \\
 14 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
 15 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+\hline
 \end{tabular}
-\end{center}
+\end{table}
 
-A partir desta tabela verdade, foram obtidos os Mapas de Karnaugh e as respectivas funções lógicas simplificadas para cada entrada $D_i$, representadas na Figura .
+A partir da Tabela \ref{tab:InOu}, foram gerados os Mapas de Karnaugh correspondentes, apresentados na Figura \ref{fig:kmap_carga}.
 
-
-\begin{figure}[h!]
+\begin{figure}[H]
 \centering
 
 % usa 4 minipages de 0.24 para caber lado a lado
@@ -184,54 +193,48 @@ A partir desta tabela verdade, foram obtidos os Mapas de Karnaugh e as respectiv
 \end{tikzpicture}
 \end{minipage}
 
-\caption{Mapas de Karnaugh para $D_3$, $D_2$, $D_1$ e $D_0$.}
+\caption{Mapas de Karnaugh para as entradas $D_3$, $D_2$, $D_1$ e $D_0$.}
 \label{fig:kmap_carga}
 \end{figure}
 
-\vspace{0.5cm}
+A partir dos mapas de Karnaugh, obtêm-se as funções lógicas simplificadas para cada entrada $D_i$:
 
-\begin{center}
-\[
-\begin{aligned}
-D_3 &= \overline{Q_3} \cdot Q_2 \cdot Q_1 \cdot Q_0
+\begin{align*}
+    D_3 &= \overline{Q_3} \cdot Q_2 \cdot Q_1 \cdot Q_0
       + Q_3 \cdot \overline{Q_2}
       + Q_3 \cdot \overline{Q_1}
-      + Q_3 \cdot \overline{Q_0}, \\[4pt]
-D_2 &= \overline{Q_2} \cdot Q_1 \cdot Q_0
+      + Q_3 \cdot \overline{Q_0}, \\
+    D_2 &= \overline{Q_2} \cdot Q_1 \cdot Q_0
       + Q_2 \cdot \overline{Q_1}
-      + Q_2 \cdot \overline{Q_0}, \\[4pt]
-D_1 &= \overline{Q_1} \cdot Q_0
-      + Q_1 \cdot \overline{Q_0}, \\[4pt]
-D_0 &= \overline{Q_0}.
-\end{aligned}
-\]
-\end{center}
+      + Q_2 \cdot \overline{Q_0}, \\
+    D_1 &= \overline{Q_1} \cdot Q_0
+      + Q_1 \cdot \overline{Q_0}, \\
+    D_0 &= \overline{Q_0}.
+\end{align*}
 
-Com isso, essa lógica do circuito sequencial foi encapsulada dentro de um bloco dedicado aos Flip Flops \ref{fig:FF}.
+Essas funções foram encapsuladas em um bloco dedicado aos Flip-Flops, conforme ilustrado na Figura \ref{fig:FF}.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
     \raisebox{-0.5\height}{\includegraphics[width=0.5\textwidth]{Imagens/Project3/FlipFlops.png}}
     \hfill
     \raisebox{-0.5\height}{\includegraphics[width=0.45\textwidth]{Imagens/Project3/EncapFlipFlops.png}}
-    \caption{Implementação interna e encapsulamento das funções do FlipFlop no Logisim.}
+    \caption{Implementação interna e encapsulamento das funções dos Flip-Flops no Logisim.}
     \label{fig:FF}
 \end{figure}
 
+\subsection{Bloco de Controle}
 
-
-\subsection{Controle}
-
-Ainda no sistema, temos duas operações importantes a serem implementadas:
+O sistema também inclui duas operações fundamentais:
 
 \begin{itemize}
-    \item \textbf{Load carga} (LD): é um botão responsável por setar o dígito abcd no circuito. Ele fica como ativo baixo, e só interfere no sistema, por meio de portas and, quando acionado, mudando a saída \(Q_3\) para \(a\), \(Q_2\) para \(b\), \(Q_1\) para \(c\) e \(Q_0\) para \(d\). Com isso, ao carregar o próximo clock nos flip flops, o sinal que entrará será o da carga externa e eles continuarão o ciclo desse ponto.
-    \item \textbf{On/Off}: é o botão responsável por startar e parar o ciclo. A lógica dele é simples, um botão que ativa ou desativa um buffer tri state, o qual permite ou não a passagem do clock. Isto é, ele liga e deliga o sinal do clock. Poderia ter feito algo mais rebuscado, mas o logisim é fraco em componentes e liberdade de modificações.
+    \item \textbf{Load (LD)}: botão responsável por carregar um valor externo \((a,b,c,d)\) no circuito. Trata-se de um sinal ativo baixo, que, quando acionado, altera as saídas dos Flip-Flops para \(Q_3 = a\), \(Q_2 = b\), \(Q_1 = c\) e \(Q_0 = d\). No ciclo seguinte de clock, os Flip-Flops passam a seguir o valor carregado, continuando a contagem a partir desse ponto.
+    \item \textbf{On/Off}: botão que permite iniciar ou interromper o ciclo de contagem. Sua lógica é implementada por meio de um \textit{buffer tri-state} que controla a passagem do sinal de clock. Dessa forma, ao ativar ou desativar o botão, o clock é respectivamente liberado ou bloqueado.
 \end{itemize}
 
-A implementação do bloco de controle se encontra na Figura \ref{fig:Control}.
+A implementação do bloco de controle está apresentada na Figura \ref{fig:Control}.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
     \raisebox{-0.5\height}{\includegraphics[width=0.6\textwidth]{Imagens/Project3/Control.png}}
     \hfill
@@ -240,14 +243,17 @@ A implementação do bloco de controle se encontra na Figura \ref{fig:Control}.
     \label{fig:Control}
 \end{figure}
 
+O bloco de controle recebe os sinais \(Q_i\) provenientes dos Flip-Flops e atua sobre eles somente quando o LD está ativo; caso contrário, permanece inativo, não interferindo na contagem.
 
-O bloco recebe os sinais \(Q_i\) de saída dos Flip Flops e opera em cima deles se o LD estiver ativado, senão, é como ele estivesse invisível.
+Com a integração dos blocos de Flip-Flops e de controle, o circuito completo foi implementado. A Figura \ref{fig:Circuito3} apresenta a visão geral do contador final.
 
-Com essa lógica, foi implementado o circuito inteiro. Veja a Figura \ref{fig:Circuito3} para entendimento.
-
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.9\textwidth]{Imagens/Project3/Contador.png}
-  \caption{Contador completo implementado com 4 FlipFlops do tip D.}
+  \caption{Contador completo implementado com 4 Flip-Flops do tipo D.}
   \label{fig:Circuito3}
 \end{figure}
+
+Vale ressaltar que os Flip-Flops são dispositivos de armazenamento que requerem energia e tempo para o processamento dos sinais.  
+
+Quando o sistema é desligado e posteriormente reiniciado, os valores previamente armazenados são perdidos, sendo necessário definir um ponto de partida para reiniciar a contagem.

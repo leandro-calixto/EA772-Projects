@@ -1,43 +1,42 @@
 \section{Memória ROM de 4 Blocos de 4 Bits}
 \label{sec:ROM}
 
-Este projeto tem como objetivo a implementação de uma memória ROM utilizando conceitos fundamentais de circuitos lógicos. A memória desenvolvida organiza-se em quatro blocos independentes, cada um contendo quatro palavras de 4 bits, simulando um conjunto de instruções que poderia ser executado por um processador. A abordagem adotada permite explorar na prática conceitos teóricos como decodificação, controle de barramento e organização hierárquica de memória.
+Este projeto tem como objetivo implementar uma memória ROM empregando conceitos fundamentais de circuitos lógicos combinacionais. A arquitetura desenvolvida organiza-se em quatro blocos independentes, cada um contendo quatro palavras de 4 bits, simulando um pequeno conjunto de instruções que poderia ser utilizado por um processador. Essa estrutura permite explorar de forma prática aspectos teóricos relacionados à decodificação de endereços, controle de barramento e organização hierárquica de memória.
 
-\subsection{ROM}
 
-A memória ROM desenvolvida neste projeto foi estruturada em quatro blocos independentes, cada um contendo quatro palavras de 4 bits, conforme ilustrado na Figura \ref{fig:ROMWord}.
+\subsection{Controle de Acesso}
+Para o acesso aos dados, considera-se a existência de quatro blocos, cada um contendo quatro linhas de informação de 4 bits. Dessa forma, o sistema pode ser dividido logicamente em duas regiões de endereçamento: \textit{blocos} e \textit{linhas}. 
 
-\begin{figure}[h]
-    \centering
-    \raisebox{-0.5\height}{\includegraphics[width=0.7\textwidth]{Imagens/Project1/ROMWord.png}}
-    \hfill
-    \raisebox{-0.5\height}{\includegraphics[width=0.25\textwidth]{Imagens/Project1/EncapROMWord.png}}
-    \caption{Implementação e encapsulamento do bloco epresentando uma memória ROM de 4 bits, contendo 4 palavras. Utilizado o software opensource logisim.}
-    \label{fig:ROMWord}
+Como o total de combinações possíveis é de 16 endereços distintos ($4 \times 4$), uma entrada de controle de 4 bits é suficiente para identificar univocamente cada posição de memória, conforme ilustrado na Figura~\ref{fig:Entradas}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.3\textwidth]{Imagens/Project1/Entradas.png}
+  \caption{Entradas de controle para acesso à memória ROM. Montagem realizada no software Logisim.}
+  \label{fig:Entradas}
 \end{figure}
 
-Na Figura \ref{fig:ROMWord} é possível observar a implementação de um bloco de memória ROM composto por 4 entradas \(L_i\) para seleção de linha, 16 \textit{buffers tri-state} para controle de ativação/desativação das palavras através de alta/baixa impedância, e 4 saídas \(S_i\) para leitura dos dados. Este sistema é replicado em quatro blocos idênticos para atender às especificações do projeto. 
+Na Figura~\ref{fig:Entradas}, observa-se que os dois bits mais significativos, $B[1:0]$, correspondem à seleção de um dos quatro blocos de memória, enquanto os dois bits menos significativos, $L[1:0]$, determinam a linha interna de cada bloco. A combinação dessas entradas permite o endereçamento completo das 16 palavras armazenadas na ROM.
 
 
 
-
-\subsection{Decodificador dedicado}
+\subsection{Decodificador ROM}
 
 A seleção da linha \(L_i\) a ser lida é realizada através de um \textbf{Decodificador Dedicado}, que também é responsável pela seleção do bloco de memória ativo. O mesmo circuito decodificador é utilizado para ambas as funções.
 
-O decodificador implementa a lógica de seleção baseada em duas entradas \(In_i\), conforme apresentado na Tabela \ref{tab:decodificador}, que selecionarão a linha escolhido e/ou o bloco.
+O decodificador implementa a lógica de seleção baseada em duas entradas \(In_i\), conforme apresentado na Tabela \ref{tab:decodificador}, que selecionarão a linha e/ou o bloco escolhido.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Tabela verdade do decodificador 2-para-4}
 \label{tab:decodificador}
 \begin{tabular}{cc|cccc}
 \hline
-\textbf{In0} & \textbf{In1} & \textbf{Ou0} & \textbf{Ou1} & \textbf{Ou2} & \textbf{Ou3} \\
+\textbf{\(In_0\)} & \textbf{\(In_1\)} & \textbf{\(Ou_0\)} & \textbf{\(Ou_1\)} & \textbf{\(Ou_2\)} & \textbf{\(Ou_3\)} \\
 \hline
 0 & 0 & 1 & 0 & 0 & 0 \\
-0 & 1 & 0 & 1 & 0 & 0 \\
-1 & 0 & 0 & 0 & 1 & 0 \\
+0 & 1 & 0 & 0 & 1 & 0 \\
+1 & 0 & 0 & 1 & 0 & 0 \\
 1 & 1 & 0 & 0 & 0 & 1 \\
 \hline
 \end{tabular}
@@ -45,111 +44,133 @@ O decodificador implementa a lógica de seleção baseada em duas entradas \(In_
 
 Através da análise dos mapas de Karnaugh, obtêm-se as funções lógicas simplificadas para cada saída:
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
+% --- Primeiro mapa ---
 \begin{minipage}{0.23\textwidth}
 \centering
-\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,kmbar left sep=1\kmunitlength,grp/.style n args={4}{#1,fill=#1!30,minimum width= #2\kmunitlength,minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
-\karnaughmap{2}{$Ou0$}{{$In0$}{$In1$}}
-{1000}{
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{
+    #1,fill=#1!30,minimum width=#2\kmunitlength,
+    minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,
+    fill opacity=0.6,rectangle,draw}]
+]
+\karnaughmap{2}{$Ou_0$}{{$In_0$}{$In_1$}}{1000}{
 \draw[kmbox] (-0.5,2.5)
-   node[below left]{$In0$}
-   node[above right]{$In1$} +(-0.2,0.2)
-   node[above left]{$Ou0$};\draw (0,2) -- (-0.7,2.7);
-\foreach \x/\1 in %
-{0/0,1/1} {
+   node[below left]{$In_0$}
+   node[above right]{$In_1$} +(-0.2,0.2)
+   node[above left]{$Ou_0$};
+\draw (0,2) -- (-0.7,2.7);
+\foreach \x/\1 in {0/0,1/1} {
    \node at (\x+0.5,2.2) {\1};
 }
-\foreach \y/\1 in %
-{0/0,1/1} {
+\foreach \y/\1 in {0/0,1/1} {
    \node at (-0.4,-0.5-\y+2) {\1};
 }
-   \node[grp={LogisimKMapColor1}{0.8}{0.8}](n0) at(0.5,1.5) {};
+\node[grp={LogisimKMapColor1}{0.8}{0.8}] at(0.5,1.5) {};
 }
 \end{tikzpicture}
 \end{minipage}
 \hfill
+% --- Segundo mapa ---
 \begin{minipage}{0.23\textwidth}
 \centering
-\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,kmbar left sep=1\kmunitlength,grp/.style n args={4}{#1,fill=#1!30,minimum width= #2\kmunitlength,minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
-\karnaughmap{2}{$Ou1$}{{$In0$}{$In1$}}
-{0100}{
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{
+    #1,fill=#1!30,minimum width=#2\kmunitlength,
+    minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,
+    fill opacity=0.6,rectangle,draw}]
+]
+\karnaughmap{2}{$Ou_1$}{{$In_0$}{$In_1$}}{0010}{
 \draw[kmbox] (-0.5,2.5)
-   node[below left]{$In0$}
-   node[above right]{$In1$} +(-0.2,0.2)
-   node[above left]{$Ou1$};\draw (0,2) -- (-0.7,2.7);
-\foreach \x/\1 in %
-{0/0,1/1} {
+   node[below left]{$In_0$}
+   node[above right]{$In_1$} +(-0.2,0.2)
+   node[above left]{$Ou_1$};
+\draw (0,2) -- (-0.7,2.7);
+\foreach \x/\1 in {0/0,1/1} {
    \node at (\x+0.5,2.2) {\1};
 }
-\foreach \y/\1 in %
-{0/0,1/1} {
+\foreach \y/\1 in {0/0,1/1} {
    \node at (-0.4,-0.5-\y+2) {\1};
 }
-   \node[grp={LogisimKMapColor1}{0.8}{0.8}](n0) at(1.5,1.5) {};
+\node[grp={LogisimKMapColor1}{0.8}{0.8}] at(0.5,0.5) {};
 }
 \end{tikzpicture}
 \end{minipage}
 \hfill
+% --- Terceiro mapa ---
 \begin{minipage}{0.23\textwidth}
 \centering
-\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,kmbar left sep=1\kmunitlength,grp/.style n args={4}{#1,fill=#1!30,minimum width= #2\kmunitlength,minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
-\karnaughmap{2}{$Ou2$}{{$In0$}{$In1$}}
-{0010}{
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{
+    #1,fill=#1!30,minimum width=#2\kmunitlength,
+    minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,
+    fill opacity=0.6,rectangle,draw}]
+]
+\karnaughmap{2}{$Ou_2$}{{$In_0$}{$In_1$}}{0100}{
 \draw[kmbox] (-0.5,2.5)
-   node[below left]{$In0$}
-   node[above right]{$In1$} +(-0.2,0.2)
-   node[above left]{$Ou2$};\draw (0,2) -- (-0.7,2.7);
-\foreach \x/\1 in %
-{0/0,1/1} {
+   node[below left]{$In_0$}
+   node[above right]{$In_1$} +(-0.2,0.2)
+   node[above left]{$Ou_2$};
+\draw (0,2) -- (-0.7,2.7);
+\foreach \x/\1 in {0/0,1/1} {
    \node at (\x+0.5,2.2) {\1};
 }
-\foreach \y/\1 in %
-{0/0,1/1} {
+\foreach \y/\1 in {0/0,1/1} {
    \node at (-0.4,-0.5-\y+2) {\1};
 }
-   \node[grp={LogisimKMapColor1}{0.8}{0.8}](n0) at(0.5,0.5) {};
+\node[grp={LogisimKMapColor1}{0.8}{0.8}] at(1.5,1.5) {};
 }
 \end{tikzpicture}
 \end{minipage}
 \hfill
+% --- Quarto mapa ---
 \begin{minipage}{0.23\textwidth}
 \centering
-\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,kmbar left sep=1\kmunitlength,grp/.style n args={4}{#1,fill=#1!30,minimum width= #2\kmunitlength,minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
-\karnaughmap{2}{$Ou3$}{{$In0$}{$In1$}}
-{0001}{
+\begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,
+kmbar left sep=1\kmunitlength,
+grp/.style n args={4}{
+    #1,fill=#1!30,minimum width=#2\kmunitlength,
+    minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,
+    fill opacity=0.6,rectangle,draw}]
+]
+\karnaughmap{2}{$Ou_3$}{{$In_0$}{$In_1$}}{0001}{
 \draw[kmbox] (-0.5,2.5)
-   node[below left]{$In0$}
-   node[above right]{$In1$} +(-0.2,0.2)
-   node[above left]{$Ou3$};\draw (0,2) -- (-0.7,2.7);
-\foreach \x/\1 in %
-{0/0,1/1} {
+   node[below left]{$In_0$}
+   node[above right]{$In_1$} +(-0.2,0.2)
+   node[above left]{$Ou_3$};
+\draw (0,2) -- (-0.7,2.7);
+\foreach \x/\1 in {0/0,1/1} {
    \node at (\x+0.5,2.2) {\1};
 }
-\foreach \y/\1 in %
-{0/0,1/1} {
+\foreach \y/\1 in {0/0,1/1} {
    \node at (-0.4,-0.5-\y+2) {\1};
 }
-   \node[grp={LogisimKMapColor1}{0.8}{0.8}](n0) at(1.5,0.5) {};
+\node[grp={LogisimKMapColor1}{0.8}{0.8}] at(1.5,0.5) {};
 }
 \end{tikzpicture}
 \end{minipage}
-\caption{Mapas de Karnaugh para as saídas do decodificador}
+
+\caption{Mapas de Karnaugh para as saídas do decodificador dedicadas às ROMs.}
 \label{fig:karnaugh}
 \end{figure}
+
 
 As expressões booleanas simplificadas resultantes são:
 
 \begin{align*}
-Ou0 &= \overline{In0} \cdot \overline{In1} \\
-Ou1 &= \overline{In0} \cdot In1 \\
-Ou2 &= In0 \cdot \overline{In1} \\
-Ou3 &= In0 \cdot In1
+Ou_0 &= \overline{In_0} \cdot \overline{In_1} \\
+Ou_1 &= In_0 \cdot \overline{In_1} \\
+Ou_2 &= \overline{In_0} \cdot In_1 \\
+Ou_3 &= In_0 \cdot In_1
 \end{align*}
 
 Com base nessas expressões, foi implementado o \textbf{Decodificador Dedicado} ilustrado na Figura \ref{fig:Decoder}.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
     \raisebox{-0.5\height}{\includegraphics[width=0.45\textwidth]{Imagens/Project1/Decoder.png}}
     \hfill
@@ -163,9 +184,9 @@ Com base nessas expressões, foi implementado o \textbf{Decodificador Dedicado} 
 
 \subsection{Output Enable}
 
-Após a seleção do bloco e da linha correspondente, o sistema acessa a memória ROM específica, conforme ilustrado na Figura \ref{fig:ROMWord}. O controle de acesso é gerenciado por um componente \textbf{Output Enable} dedicado, responsável pela leitura de uma única linha de cada vez, como mostra a Figura \ref{fig:OutEna}.
+Após a seleção do bloco e da linha correspondente, o sistema acessa uma memória ROM específica, a exemplo da ilustrado na Figura \ref{fig:ROMWord}. O controle de acesso é gerenciado por um componente chamado \textbf{Output Enable}, responsável pela leitura de uma única linha de cada vez, como mostra a Figura \ref{fig:OutEna}.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
     \raisebox{-0.5\height}{\includegraphics[width=0.35\textwidth]{Imagens/Project1/OutpuEnable.png}}
     \hfill
@@ -175,14 +196,32 @@ Após a seleção do bloco e da linha correspondente, o sistema acessa a memóri
 \end{figure}
 
 
-A lógica de controle deste componente é direta, implementando uma função AND entre os sinais de habilitação do bloco e da linha, o que dispensou a necessidade de apresentação de tabela verdade e mapas de Karnaugh para sua compreensão.
+A lógica de controle deste componente é direta, implementando uma função AND entre os sinais de habilitação do bloco e da linha, o que dispensa a necessidade de formulação de tabela verdade e mapas de Karnaugh para sua compreensão.
 
-Com esta arquitetura completa, foi implementado o projeto final da memória ROM, apresentado na Figura \ref{fig:FullROM}.
 
-\begin{figure}[h]
+
+\subsection{ROM}
+
+Em seguida, a memória ROM em sítense foi estruturada em quatro blocos independentes, cada um contendo quatro palavras de 4 bits, conforme ilustrado na Figura \ref{fig:ROMWord}.
+
+\begin{figure}[H]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.7\textwidth]{Imagens/Project1/ROMWord.png}}
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.25\textwidth]{Imagens/Project1/EncapROMWord.png}}
+    \caption{Implementação e encapsulamento do bloco de uma memória ROM de 4 bits, contendo 4 palavras.}
+    \label{fig:ROMWord}
+\end{figure}
+
+Na Figura~\ref{fig:ROMWord}, observa-se a implementação de um bloco de memória ROM composto por quatro entradas \(L_i\) responsáveis pela seleção de linha, dezesseis \textit{buffers tri-state} utilizados para o controle de ativação e desativação das palavras por meio de estados de alta ou baixa impedância, e quatro saídas \(S_i\) destinadas à leitura dos dados armazenados. Esse bloco constitui a unidade básica da memória e é replicado quatro vezes para compor a estrutura completa especificada no projeto.
+
+Com base nessa arquitetura, foi então desenvolvida a implementação final da memória ROM, apresentada na Figura~\ref{fig:FullROM}.
+
+\begin{figure}[H]
   \centering
-  \includegraphics[width=1.0\textwidth]{Imagens/Project1/FullROM.png}
+  \includegraphics[width=\textwidth]{Imagens/Project1/FullROM.png}
   \caption{Implementação completa do sistema de memória ROM com quatro blocos endereçáveis.}
   \label{fig:FullROM}
 \end{figure}
 
+As entradas de controle \textit{B} e \textit{L} são responsáveis pela seleção do bloco e da linha a serem acessados, respectivamente. A partir dessas entradas, o circuito realiza o endereçamento interno e disponibiliza os dados correspondentes nas saídas \(S[3:0]\).
