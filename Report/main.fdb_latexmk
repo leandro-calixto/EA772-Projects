@@ -1,10 +1,10 @@
 # Fdb version 3
-["biber main"] 1762140774 "main.bcf" "main.bbl" "main" 1762141188
-  "main.bcf" 1762141188 105731 bd4d26bf2292b56398ae10f71f567e75 "pdflatex"
+["biber main"] 1762140774 "main.bcf" "main.bbl" "main" 1762178440
+  "main.bcf" 1762178440 105731 bd4d26bf2292b56398ae10f71f567e75 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
-["pdflatex"] 1762141181 "/home/leandro/Leandro_2/Unicamp/8-Semestre/EA772/Projeto/EA772-Projects/Report/main.tex" "main.pdf" "main" 1762141188
+["pdflatex"] 1762178434 "/home/leandro/Leandro_2/Unicamp/8-Semestre/EA772/Projeto/EA772-Projects/Report/main.tex" "main.pdf" "main" 1762178440
   "/etc/texmf/web2c/texmf.cnf" 1761162777 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/leandro/Leandro_2/Unicamp/8-Semestre/EA772/Projeto/EA772-Projects/Report/main.tex" 1762140766 565 f25ef6769815d6894be9bdc7de8c676e ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -195,12 +195,12 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1644012257 39432 7155514e09a3d69036fac785183a21c2 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1761162801 128028 f533b797fba58d231669ea19e894e23e ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1761162808 1406456 6d027df9d88cfbda8790b76941449dd0 ""
-  "Content/0-Capa.aux" 1762141183 3990 9b9e0317e858b2c4804175729778d397 "pdflatex"
+  "Content/0-Capa.aux" 1762178435 3990 9b9e0317e858b2c4804175729778d397 "pdflatex"
   "Content/0-Capa.tex" 1762102983 984 64c2e5f4377e8adef930454e2c8210be ""
   "Content/1-Projeto1.tex" 1762134779 9501 03e9ea298b904405e240bcf411b40f9f ""
   "Content/2-Projeto2.tex" 1762138867 17317 507e6c2010a2593f47b80aa01b3a571f ""
   "Content/3-Projeto3.tex" 1762140618 10058 6a2072b0f206e6a90e708a8406983782 ""
-  "Content/4-Anexos.tex" 1762141181 413 17a4773edc664c9272e2a132dfdd8831 ""
+  "Content/4-Anexos.tex" 1762178433 669 3b62a7a3cc190de1b8e963b8692b9098 ""
   "Imagens/LogoFEEC.png" 1761173136 24894 9f08e61319cb8b062c39ad68c8b111a6 ""
   "Imagens/LogoUnicamp.png" 1761173136 34855 8d5b794c7cf4fac21d186c746dddadc8 ""
   "Imagens/Project1/Decoder.png" 1762131487 33353 b0edc25231ab0a47be8c5fa48971f436 ""
@@ -232,12 +232,12 @@
   "Imagens/Project3/FlipFlops.png" 1762104204 29160 fc46f63852e0d0747f0f1ce586986dbc ""
   "Imagens/Project3/MEF.png" 1761966564 578355 ec7c9c903deeb44eaff4acfa1f927ce7 ""
   "Packages.tex" 1762130793 1494 3cf52ff20c2d10c8d110615e2aabcb3b ""
-  "main.aux" 1762141188 11221 06fa98f4d7e2e998ac852416698b466f "pdflatex"
+  "main.aux" 1762178440 11221 06fa98f4d7e2e998ac852416698b466f "pdflatex"
   "main.bbl" 1762140775 466 ee04f40f768daeed26442158e95aba61 "biber main"
-  "main.out" 1762141188 2496 ad992d514744f7e33e7c8d89aa729e2d "pdflatex"
-  "main.run.xml" 1762141188 2339 8774e92f7748773a641a85d0565c1727 "pdflatex"
+  "main.out" 1762178440 2496 ad992d514744f7e33e7c8d89aa729e2d "pdflatex"
+  "main.run.xml" 1762178440 2339 8774e92f7748773a641a85d0565c1727 "pdflatex"
   "main.tex" 1762140766 565 f25ef6769815d6894be9bdc7de8c676e ""
-  "main.toc" 1762141188 1417 484a5c637ca4d1b920ee13a3c54bd0f4 "pdflatex"
+  "main.toc" 1762178440 1417 484a5c637ca4d1b920ee13a3c54bd0f4 "pdflatex"
   (generated)
   "Content/0-Capa.aux"
   "main.aux"

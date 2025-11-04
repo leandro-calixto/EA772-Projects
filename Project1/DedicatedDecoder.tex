@@ -31,7 +31,7 @@
 \definecolor{LogisimKMapColor15}{RGB}{240,50,230}
 
 \fancyhead{}
-\fancyhead[C] {Logisim-evolução gerada pelo documento em Mon Oct 20 19:51:58 BRT 2025}
+\fancyhead[C] {Logisim-evolução gerada pelo documento em Sun Nov 02 22:03:24 BRT 2025}
 \fancyfoot[C] {\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
@@ -51,8 +51,8 @@ A tabela pode ser muito grande para ser exibida na página. No tempo de geraçã
 $In0$&$In1$&$Ou0$&$Ou1$&$Ou2$&$Ou3$\\
 \hline
 $0$&$0$&$1$&$0$&$0$&$0$\\
-$0$&$1$&$0$&$1$&$0$&$0$\\
-$1$&$0$&$0$&$0$&$1$&$0$\\
+$0$&$1$&$0$&$0$&$1$&$0$\\
+$1$&$0$&$0$&$1$&$0$&$0$\\
 $1$&$1$&$0$&$0$&$0$&$1$\\
 
 \end{tabular}
@@ -64,8 +64,8 @@ $1$&$1$&$0$&$0$&$0$&$1$\\
 $In0$&$In1$&$Ou0$&$Ou1$&$Ou2$&$Ou3$\\
 \hline
 $0$&$0$&$1$&$0$&$0$&$0$\\
-$0$&$1$&$0$&$1$&$0$&$0$\\
-$1$&$0$&$0$&$0$&$1$&$0$\\
+$0$&$1$&$0$&$0$&$1$&$0$\\
+$1$&$0$&$0$&$1$&$0$&$0$\\
 $1$&$1$&$0$&$0$&$0$&$1$\\
 
 \end{tabular}
@@ -171,7 +171,7 @@ Esta secção mostra várias versões dos diagramas de Karnaugh das funções da
 \begin{center}
 \begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,kmbar left sep=1\kmunitlength,grp/.style n args={4}{#1,fill=#1!30,minimum width= #2\kmunitlength,minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
 \karnaughmap{2}{$Ou1$}{{$In0$}{$In1$}}
-{0100}{
+{0010}{
 \draw[kmbox] (-0.5,2.5)
    node[below left]{$In0$}
    node[above right]{$In1$} +(-0.2,0.2)
@@ -190,7 +190,7 @@ Esta secção mostra várias versões dos diagramas de Karnaugh das funções da
 \begin{center}
 \begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,kmbar left sep=1\kmunitlength,grp/.style n args={4}{#1,fill=#1!30,minimum width= #2\kmunitlength,minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
 \karnaughmap{2}{$Ou2$}{{$In0$}{$In1$}}
-{0010}{
+{0100}{
 \draw[kmbox] (-0.5,2.5)
    node[below left]{$In0$}
    node[above right]{$In1$} +(-0.2,0.2)
@@ -250,7 +250,7 @@ Esta secção mostra várias versões dos diagramas de Karnaugh das funções da
 \begin{center}
 \begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,kmbar left sep=1\kmunitlength,grp/.style n args={4}{#1,fill=#1!30,minimum width= #2\kmunitlength,minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
 \karnaughmap{2}{$Ou1$}{{$In0$}{$In1$}}
-{0100}{
+{0010}{
 \draw[kmbox] (-0.5,2.5)
    node[below left]{$In0$}
    node[above right]{$In1$} +(-0.2,0.2)
@@ -263,14 +263,14 @@ Esta secção mostra várias versões dos diagramas de Karnaugh das funções da
 {0/0,1/1} {
    \node at (-0.4,-0.5-\y+2) {\1};
 }
-   \node[grp={LogisimKMapColor1}{0.8}{0.8}](n0) at(1.5,1.5) {};
+   \node[grp={LogisimKMapColor1}{0.8}{0.8}](n0) at(0.5,0.5) {};
 }
 \end{tikzpicture}
 \end{center}
 \begin{center}
 \begin{tikzpicture}[karnaugh,disable bars,x=1\kmunitlength,y=1\kmunitlength,kmbar left sep=1\kmunitlength,grp/.style n args={4}{#1,fill=#1!30,minimum width= #2\kmunitlength,minimum height=#3\kmunitlength,rounded corners=0.2\kmunitlength,fill opacity=0.6,rectangle,draw}]
 \karnaughmap{2}{$Ou2$}{{$In0$}{$In1$}}
-{0010}{
+{0100}{
 \draw[kmbox] (-0.5,2.5)
    node[below left]{$In0$}
    node[above right]{$In1$} +(-0.2,0.2)
@@ -283,7 +283,7 @@ Esta secção mostra várias versões dos diagramas de Karnaugh das funções da
 {0/0,1/1} {
    \node at (-0.4,-0.5-\y+2) {\1};
 }
-   \node[grp={LogisimKMapColor1}{0.8}{0.8}](n0) at(0.5,0.5) {};
+   \node[grp={LogisimKMapColor1}{0.8}{0.8}](n0) at(1.5,1.5) {};
 }
 \end{tikzpicture}
 \end{center}
@@ -310,7 +310,7 @@ Esta secção mostra várias versões dos diagramas de Karnaugh das funções da
 %===============================================================================
 \section{Expressões mínimas}
 $Ou0 =  \overline{In0}  \cdot  \overline{In1} $~\\
-$Ou1 =  \overline{In0}  \cdot In1$~\\
-$Ou2 = In0 \cdot  \overline{In1} $~\\
+$Ou1 = In0 \cdot  \overline{In1} $~\\
+$Ou2 =  \overline{In0}  \cdot In1$~\\
 $Ou3 = In0 \cdot In1$~\\
 \end{document}
