@@ -1,0 +1,74 @@
+Circuit: * C:\users\1250904056\Meus Documentos\EA772-Projects\Project1\Spice\AND.asc
+
+Limiting rise time of source v2 to 0.04
+Limiting fall time of source v2 to 0.04
+Limiting rise time of source v1 to 0.02
+Limiting fall time of source v1 to 0.02
+WARNING: Node NC_02 is floating.
+WARNING: Node NC_03 is floating.
+WARNING: Node NC_04 is floating.
+
+WARNING: Less than two connections to node NC_01.  This node is used by M6.
+WARNING: Less than two connections to node NC_03.  This node is used by M6.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+Gmin = 0.00132923
+Gmin = 0.000142725
+Gmin = 1.5325e-005
+Gmin = 1.6455e-006
+vernier = 0.5
+Gmin = 3.40827e-007
+vernier = 0.25
+vernier = 0.125
+vernier = 0.0625
+vernier = 0.03125
+Gmin = 3.71701e-007
+vernier = 0.0416667
+vernier = 0.0555555
+Gmin = 3.36559e-007
+vernier = 0.074074
+Gmin = 2.86592e-007
+vernier = 0.0987653
+vernier = 0.131687
+Gmin = 2.20564e-007
+vernier = 0.175583
+vernier = 0.23411
+Gmin = 1.46113e-007
+vernier = 0.312147
+Gmin = 7.55108e-008
+vernier = 0.416196
+vernier = 0.554928
+Gmin = 2.61928e-008
+vernier = 0.739903
+vernier = 0.986537
+Gmin = 5.1395e-009
+vernier = 1
+Gmin = 5.59339e-010
+Gmin = 6.00586e-011
+Gmin = 6.44874e-012
+Gmin = 6.92429e-013
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
+
+
+Date: Fri Nov 07 09:28:24 2025
+Total elapsed time: 0.157 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 11839
+traniter = 10694
+tranpoints = 3549
+accept = 2841
+rejected = 708
+matrix size = 37
+fillins = 10
+solver = Normal
+Matrix Compiler1: 2.98 KB object code size  0.6/0.5/[0.2]
+Matrix Compiler2: 3.30 KB object code size  0.4/0.5/[0.3]
+
