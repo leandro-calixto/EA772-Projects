@@ -1,0 +1,61 @@
+* C:\users\leandro\Área de Trabalho\Leandro_2\Unicamp\8-Semestre\EA772\Projeto\EA772-Projects\LTSpice\Project1\Draft1.asc
+V1 Vds 0 1.3
+XX1 Vds 0 0 Vds 0 0 N001 N002 N003 N004 rom0
+
+* block symbol definitions
+.subckt rom0 Vds GND L0 L1 L2 L3 S0 S1 S2 S3
+M1 S3 P001 GND N001 NMOS
+M2 S1 P002 GND N003 NMOS
+M3 S0 P003 GND N004 NMOS
+XA1 Vds P001 L0 Vds GND buffertristate
+XA2 Vds P004 L0 Vds GND buffertristate
+M4 S2 P004 GND N002 NMOS
+XA3 Vds P002 L0 Vds GND buffertristate
+XA4 Vds P003 L0 Vds GND buffertristate
+M5 S3 P005 GND N005 NMOS
+M6 S1 P006 GND N007 NMOS
+XA5 Vds P005 L1 Vds GND buffertristate
+XA6 Vds P007 L1 Vds GND buffertristate
+M8 S2 P007 GND N006 NMOS
+XA7 Vds P006 L1 Vds GND buffertristate
+XA8 Vds P008 L1 Vds GND buffertristate
+M9 S3 P009 GND N008 NMOS
+M11 S0 P010 GND N010 NMOS
+XA9 Vds P009 L2 Vds GND buffertristate
+XA10 Vds P011 L2 Vds GND buffertristate
+M12 S2 P011 GND N009 NMOS
+XA11 Vds P012 L2 Vds GND buffertristate
+XA12 Vds P010 L2 Vds GND buffertristate
+M13 S3 P013 GND N012 NMOS
+XA13 Vds P013 L3 Vds GND buffertristate
+XA14 Vds P014 L3 Vds GND buffertristate
+M16 S2 P014 GND N013 NMOS
+XA15 Vds P015 L3 Vds GND buffertristate
+XA16 Vds P016 L3 Vds GND buffertristate
+M7 S0 P008 Vds GND NMOS l=1n
+M10 S1 P012 Vds GND NMOS l=50n
+M14 N011 P015 Vds GND NMOS l=1n
+M15 S0 P016 Vds GND NMOS l=50n
+.ends rom0
+
+.subckt buffertristate Input Output Enable Vds GND
+M1 Vds Input N001 Vds PMOS
+M2 Vds N001 N002 Vds PMOS
+M3 N001 Input GND N004 NMOS
+M4 N003 N001 GND GND NMOS
+M5 Output Enable N003 GND NMOS
+M6 N002 P001 Output Vds PMOS
+XX1 Enable P001 Vds GND not
+.ends buffertristate
+
+.subckt not Input Output Vds Gnd
+M1 Vds Input Output Vds PMOS
+M3 Output Input Gnd Gnd NMOS
+.ends not
+
+.model NMOS NMOS
+.model PMOS PMOS
+.lib C:\users\leandro\Local Settings\Application Data\LTspice\lib\cmp\standard.mos
+.tran 1
+.backanno
+.end
